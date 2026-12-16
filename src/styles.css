@@ -420,6 +420,7 @@ input:focus, select:focus, textarea:focus {
   color: #d92d20;
   font-weight: 700;
   display: inline-block;
+  margin-left: 8px;
   animation: bounce-alert 0.8s ease-in-out infinite;
 }
 @keyframes bounce-alert {
