@@ -30,6 +30,7 @@ create table if not exists public.projects (
   main_skills text[] not null default '{}'
     check (coalesce(array_length(main_skills, 1), 0) <= 3),
   evidence_links jsonb not null default '[]'::jsonb,
+  evidence_history jsonb not null default '[]'::jsonb,
   status text not null default 'draft' check (status in ('draft', 'completed')),
   is_sample boolean not null default false,
   created_at timestamptz not null default now(),

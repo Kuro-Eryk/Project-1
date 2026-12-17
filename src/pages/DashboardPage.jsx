@@ -122,10 +122,13 @@ export default function DashboardPage({ projects, skillWeb, theme, onNavigate, o
                           <a href={evidence.url} target="_blank" rel="noreferrer">
                             {evidence.type}: {evidence.url}
                           </a>
+                          {evidence.description && <span className="evidence-level">{evidence.description}</span>}
                           <span className="evidence-level">
                             <span className={evidence.evaluation.score === 0 ? 'alert-text' : undefined}>
                               {EVIDENCE_LEVEL_LABELS[evidence.evaluation.score]}
                             </span>
+                            {' · '}<span className="skill-tag">Tự khai</span>
+                            {evidence.skills?.length ? ` · Chứng minh: ${evidence.skills.join(', ')}` : ''}
                             {' — '}{evidence.evaluation.reason}
                           </span>
                         </li>

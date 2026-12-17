@@ -79,8 +79,37 @@ duyệt (đăng ký/đăng nhập/đồ án vẫn hoạt động, dữ liệu n�
 ## Đưa lên Vercel
 
 Cách dễ nhất: đẩy code lên GitHub, vào vercel.com > Add New > Project,
-import repo, Vercel tự nhận Vite (Build Command `npm run build`, Output
-Directory `dist`), bấm Deploy. Nếu dùng Supabase thật, thêm hai biến môi
-trường `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` trong
-Project Settings > Environment Variables rồi Redeploy. Không đưa file `.env`
-lên GitHub (đã có trong `.gitignore`).
+import repo, bấm Deploy (file `vercel.json` đã chốt sẵn cấu hình Vite:
+Build Command `npm run build`, Output Directory `dist`). Nếu dùng Supabase
+thật, thêm hai biến môi trường `VITE_SUPABASE_URL` và
+`VITE_SUPABASE_ANON_KEY` trong Project Settings > Environment Variables rồi
+Redeploy. Không đưa file `.env` lên GitHub (đã có trong `.gitignore`).
+
+Máy chưa có Git (gõ `git` báo không nhận diện, giống lỗi `npm` khi chưa có
+Node): cài bằng `winget install Git.Git` rồi đóng mở lại VSCode. Hoặc không
+cần Git: tạo repo trống trên github.com, bấm "uploading an existing file",
+kéo thả các file/thư mục trong thư mục project vào (nhớ cả `.gitignore`,
+`.env.example`, `vercel.json`) nhưng TUYỆT ĐỐI bỏ `node_modules`, `dist`
+và `.env` — kéo thả trên web không đọc `.gitignore`, mà GitHub chỉ cho
+tải tối đa 100 file một lần nên `node_modules` (hàng nghìn file sau
+`npm install`) sẽ làm lần tải thất bại. Cách chắc ăn: giải nén bản zip
+sạch ra một thư mục riêng rồi kéo thả từ thư mục đó. Commit, rồi import
+repo đó vào Vercel như
+trên. Cách kéo thả chỉ hợp lần đầu; sửa code về sau nên dùng Git để
+`git push` là Vercel tự deploy lại.
+
+## Nhiệm vụ + minh chứng (cập nhật 2026-12-16)
+
+7 nhiệm vụ chính thức: chuyên môn, thuyết trình, content, thiết kế, quản lý,
+tìm tài liệu/nghiên cứu, kiểm thử/hỗ trợ. Mỗi nhiệm vụ có bảng ánh xạ 3 kỹ
+năng + loại minh chứng riêng trong `src/lib/constants.js`; mỗi thành viên
+khai nhiệm vụ và tối đa 3 kỹ năng của riêng mình. Mỗi minh chứng là một thẻ
+(loại link, URL, mô tả bắt buộc "Bạn đã làm phần nào trong link này?", tối
+đa 2 kỹ năng chứng minh, điểm tự khai 1-3 nhãn Tự khai). Luật chống link tào
+lao nằm trong `src/lib/skillEngine.js`: URL hợp lệ + đúng miền theo loại,
+không khớp nhiệm vụ cảnh báo vàng và không tính điểm, thiếu mô tả không
+tính, link trùng tính một lần, trần 2 minh chứng/đồ án/kỹ năng, báo cáo link
+sai/hỏng tạm ngừng tính điểm, lịch sử sửa/xóa minh chứng lưu cùng đồ án.
+Giai đoạn 2: thành viên xác nhận chéo, nhãn đổi từ Tự khai sang Đã xác nhận.
+
+
