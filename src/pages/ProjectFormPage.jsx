@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { EVIDENCE_TYPES, MAIN_TASKS, SUBJECTS, taskConfig } from '../lib/constants.js';
-import { EVIDENCE_LEVEL_LABELS, evaluateEvidence, normalizeEvidenceUrl } from '../lib/skillEngine.js';
-import { createId } from '../lib/dataService.js';
+import { EVIDENCE_TYPES, MAIN_TASKS, SKILLS, SUBJECTS, taskConfig } from '../lib/constants.js';
+import { EVIDENCE_LEVEL_LABELS, LEVEL_LABELS, evaluateEvidence, normalizeEvidenceUrl } from '../lib/skillEngine.js';
+import { createId, saveProfileEvaluation } from '../lib/dataService.js';
 
 function emptyProject() {
   return {
@@ -45,7 +45,6 @@ export default function ProjectFormPage({ initialProject, onSave, onDelete, onCa
   const [editingEvidenceId, setEditingEvidenceId] = useState(null);
   const [evidenceError, setEvidenceError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-
   const currentTask = taskConfig(project.mainTask);
   const selectableSkills = currentTask?.skills || [];
 
@@ -376,13 +375,13 @@ export default function ProjectFormPage({ initialProject, onSave, onDelete, onCa
                     <li key={evidence.id}>
                       <div className="evidence-editor-main">
                         <span className="skill-tag">{evidence.type}</span>
-                        <span className="skill-tag">Tự khai</span>
                         <a href={evidence.url} target="_blank" rel="noreferrer">{evidence.url}</a>
                       </div>
                       {evidence.description && <div>{evidence.description}</div>}
                       <div className="muted">
                         Chứng minh: {(evidence.skills || []).join(', ') || 'chưa khai'}
-                        {' · '}Điểm tự khai: {EVIDENCE_LEVEL_LABELS[evidence.selfScore] || 'Ổn định'}
+                        {' · '}Tự khai: {evidence.selfScore} ({EVIDENCE_LEVEL_LABELS[evidence.selfScore] || 'Ổn định'})
+                        ))}
                         {evidence.reported && ' · Đang bị báo cáo, tạm ngừng tính điểm'}
                       </div>
                       {!evaluation.isValid && (
@@ -390,6 +389,7 @@ export default function ProjectFormPage({ initialProject, onSave, onDelete, onCa
                       )}
                       <div className="chip-row" style={{ marginTop: 8 }}>
                         <button type="button" className="text-button" onClick={() => editEvidence(evidence)}>Sửa</button>
+                        )}
                         <button type="button" className="text-button" onClick={() => toggleReportEvidence(evidence)}>
                           {evidence.reported ? 'Gỡ báo cáo' : 'Báo cáo link sai/hỏng'}
                         </button>

@@ -23,7 +23,9 @@ export default function ProjectCard({ project, onOpen }) {
         ))}
         {(project.mainSkills || []).length === 0 && <span className="muted">Chưa chọn kỹ năng chính</span>}
       </div>
-      <div className="project-updated">Cập nhật: {formatDate(project.updatedAt)}</div>
+      <div className="project-updated">
+        Cập nhật: {formatDate(project.updatedAt)}
+      </div>
     </button>
   );
 }

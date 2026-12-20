@@ -42,7 +42,6 @@ export function buildSampleProjects() {
       name: 'Website bán sách trực tuyến (mẫu)',
       subject: 'Phát triển ứng dụng web',
       description: 'Xây dựng website bán sách với giỏ hàng và thanh toán demo.',
-      role: 'Lập trình viên chính',
       mainTask: 'chuyen-mon',
       mainSkills: ['Chuyên môn', 'Giải quyết vấn đề', 'Làm việc nhóm'],
       evidenceLinks: [
@@ -50,7 +49,7 @@ export function buildSampleProjects() {
         { id: createId(), type: 'Video', url: 'https://www.youtube.com/watch?v=spiderwebdemo', description: 'Tôi quay video demo luồng mua sách của nhóm.', skills: ['Làm việc nhóm', 'Chuyên môn'], selfScore: 2 },
       ],
       status: 'completed',
-      isSample: true,
+        isSample: true,
       createdAt: new Date(now - 12 * day).toISOString(),
       updatedAt: new Date(now - 2 * day).toISOString(),
     },
@@ -59,7 +58,6 @@ export function buildSampleProjects() {
       name: 'Thuyết trình kỹ năng làm việc nhóm (mẫu)',
       subject: 'Kỹ năng thuyết trình',
       description: 'Chuẩn bị slide và trình bày trước lớp về làm việc nhóm hiệu quả.',
-      role: 'Người thuyết trình',
       mainTask: 'thuyet-trinh',
       mainSkills: ['Giao tiếp', 'Quản lý thời gian', 'Làm việc nhóm'],
       evidenceLinks: [
@@ -67,7 +65,7 @@ export function buildSampleProjects() {
         { id: createId(), type: 'Ảnh', url: 'https://drive.google.com/file/d/spider-web-photo-demo', description: 'Ảnh tôi đang thuyết trình trước lớp.', skills: ['Giao tiếp', 'Làm việc nhóm'], selfScore: 1 },
       ],
       status: 'completed',
-      isSample: true,
+        isSample: true,
       createdAt: new Date(now - 9 * day).toISOString(),
       updatedAt: new Date(now - 5 * day).toISOString(),
     },
@@ -76,14 +74,13 @@ export function buildSampleProjects() {
       name: 'Kế hoạch đồ án cuối kỳ (mẫu, đang nháp)',
       subject: 'Quản lý dự án',
       description: 'Lập kế hoạch và bảng phân công cho đồ án cuối kỳ. Đồ án Nháp không tính vào mạng nhện.',
-      role: 'Trưởng nhóm',
       mainTask: 'quan-ly',
       mainSkills: ['Quản lý thời gian', 'Làm việc nhóm', 'Tự học'],
       evidenceLinks: [
         { id: createId(), type: 'Bảng kế hoạch', url: 'https://docs.google.com/spreadsheets/d/spider-web-plan-demo', description: 'Tôi lập timeline và bảng phân công cho nhóm.', skills: ['Quản lý thời gian', 'Làm việc nhóm'], selfScore: 3 },
       ],
       status: 'draft',
-      isSample: true,
+        isSample: true,
       createdAt: new Date(now - 3 * day).toISOString(),
       updatedAt: new Date(now - 1 * day).toISOString(),
     },
@@ -128,7 +125,6 @@ export async function getCurrentUser() {
   if (!email) return null;
   const users = readJson(DEMO_USERS_KEY, []);
   const found = users.find((user) => user.email === email);
-  return found ? { id: found.email, email: found.email, displayName: found.displayName } : null;
 }
 
 export async function signUp({ displayName, email, password }) {
@@ -137,13 +133,11 @@ export async function signUp({ displayName, email, password }) {
     const { data, error } = await supabase.auth.signUp({
       email: normalizedEmail,
       password,
-      options: { data: { display_name: displayName } },
     });
     if (error) throw error;
     if (!data.session) {
       return { needsEmailConfirmation: true };
     }
-    return { user: { id: data.user.id, email: normalizedEmail, displayName } };
   }
 
   const users = readJson(DEMO_USERS_KEY, []);
@@ -151,10 +145,8 @@ export async function signUp({ displayName, email, password }) {
     throw new Error('Email này đã có tài khoản. Vui lòng đăng nhập.');
   }
   // Demo cục bộ chỉ lưu mật khẩu đã mã hóa nhẹ; bản thật dùng Supabase Auth.
-  users.push({ email: normalizedEmail, displayName, password: btoa(password) });
   writeJson(DEMO_USERS_KEY, users);
   localStorage.setItem(DEMO_SESSION_KEY, normalizedEmail);
-  return { user: { id: normalizedEmail, email: normalizedEmail, displayName } };
 }
 
 export async function signIn({ email, password }) {
@@ -178,7 +170,6 @@ export async function signIn({ email, password }) {
   );
   if (!found) throw new Error('Email hoặc mật khẩu không đúng. Vui lòng thử lại.');
   localStorage.setItem(DEMO_SESSION_KEY, normalizedEmail);
-  return { id: found.email, email: found.email, displayName: found.displayName };
 }
 
 export async function signOut() {
@@ -203,7 +194,6 @@ function projectFromRow(row) {
     name: row.name,
     subject: row.subject,
     description: row.description,
-    role: row.role,
     mainTask: row.main_task,
     mainSkills: row.main_skills || [],
     evidenceLinks: row.evidence_links || [],
@@ -222,7 +212,6 @@ function projectToRow(userId, project) {
     name: project.name,
     subject: project.subject,
     description: project.description,
-    role: project.role,
     main_task: project.mainTask,
     main_skills: project.mainSkills,
     evidence_links: project.evidenceLinks,
@@ -298,7 +287,6 @@ export function persistLocalData(user, data) {
 }
 
 export async function saveProject(user, project) {
-  if (!isSupabaseConfigured) return project;
   const { data, error } = await supabase
     .from('projects')
     .upsert(projectToRow(user.id, project))
@@ -348,3 +336,6 @@ export async function saveAssessments(user, skillWeb, confirmedAssessments) {
     .upsert(rows, { onConflict: 'user_id,skill' });
   if (error) throw error;
 }
+
+/* ---------------- Giảng viên đánh giá minh chứng ---------------- */
+

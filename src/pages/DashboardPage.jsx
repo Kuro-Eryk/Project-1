@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import RadarChart from '../components/RadarChart.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import { buildSkillSuggestions, EVIDENCE_LEVEL_LABELS } from '../lib/skillEngine.js';
+import { buildSkillSuggestions, EVIDENCE_LEVEL_LABELS, LEVEL_LABELS } from '../lib/skillEngine.js';
 
 // Nhãn mức có màu nền riêng, ví dụ "Đã thể hiện rõ" nền xanh biển chữ trắng.
 function LevelBadge({ item }) {
@@ -69,6 +69,7 @@ export default function DashboardPage({ projects, skillWeb, theme, onNavigate, o
               </button>
             ))}
           </div>
+
 
           {pendingConfirmations.length > 0 && (
             <div className="confirm-banner">

@@ -16,7 +16,8 @@ import { SKILLS, taskConfig, taskLabel } from './constants.js';
  *    nhiệm vụ -> cảnh báo vàng, không tính điểm; thiếu mô tả -> không tính;
  *    link trùng trong cùng đồ án chỉ tính một lần; link bị báo cáo sai/hỏng
  *    bị tạm ngừng tính điểm.
- * 4) Chỉ đồ án "Hoàn chỉnh" mới tính. Mỗi đồ án/kỹ năng lấy tối đa 2 minh
+ * 4) Chỉ đồ án Công khai + Hoàn chỉnh mới tính điểm, kể cả với chính chủ.
+ *    Đồ án Riêng tư và Nháp bị loại khỏi mạng nhện. Mỗi đồ án/kỹ năng lấy tối đa 2 minh
  *    chứng hợp lệ chứng minh kỹ năng đó, điểm đồ án là trung bình cộng
  *    điểm tự khai của chúng.
  * 5) Điểm kỹ năng = trung bình cộng điểm các đồ án Hoàn chỉnh có minh

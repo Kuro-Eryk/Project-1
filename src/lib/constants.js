@@ -90,6 +90,7 @@ export const EVIDENCE_TYPES = [
   'Báo cáo lỗi',
 ];
 
+
 export const PROJECT_STATUS = {
   draft: 'Nháp',
   completed: 'Hoàn chỉnh',

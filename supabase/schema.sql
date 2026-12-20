@@ -25,7 +25,6 @@ create table if not exists public.projects (
   name text not null default '',
   subject text not null default '',
   description text not null default '',
-  role text not null default '',
   main_task text not null default '',
   main_skills text[] not null default '{}'
     check (coalesce(array_length(main_skills, 1), 0) <= 3),
@@ -59,9 +58,16 @@ drop policy if exists "profiles: own row" on public.profiles;
 create policy "profiles: own row" on public.profiles
   for all using (auth.uid() = id) with check (auth.uid() = id);
 
+-- Đồ án public ai đăng nhập cũng đọc được; private chỉ chủ; ghi chỉ chủ.
 drop policy if exists "projects: own rows" on public.projects;
-create policy "projects: own rows" on public.projects
+drop policy if exists "projects: read public or own" on public.projects;
+create policy "projects: read public or own" on public.projects
+drop policy if exists "projects: write own" on public.projects;
+create policy "projects: write own" on public.projects
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "profiles: read own" on public.profiles;
+create policy "profiles: read own" on public.profiles
+  for select using (auth.uid() = id);
 
 drop policy if exists "skill_assessments: own rows" on public.skill_assessments;
 create policy "skill_assessments: own rows" on public.skill_assessments

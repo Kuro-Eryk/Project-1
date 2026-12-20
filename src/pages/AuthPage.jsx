@@ -5,8 +5,8 @@ import { resetPassword, signIn, signUp } from '../lib/dataService.js';
 import { isSupabaseConfigured } from '../lib/supabaseClient.js';
 
 // Màn đăng ký / đăng nhập bằng email + mật khẩu (Supabase Auth khi đã cấu hình).
-export default function AuthPage({ theme, onThemeChange, onAuthenticated }) {
-  const [mode, setMode] = useState('login'); // login | register | forgot
+export default function AuthPage({ theme, onThemeChange, onAuthenticated, initialMode = 'login' }) {
+  const [mode, setMode] = useState(initialMode); // login | register | forgot
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -98,6 +98,7 @@ export default function AuthPage({ theme, onThemeChange, onAuthenticated }) {
           <p className="auth-subtitle">Quản lý đồ án và xem mạng nhện kỹ năng của bạn.</p>
 
           {mode === 'register' && (
+            <>
             <label className="field">
               <span>Tên hiển thị</span>
               <span className="input-with-icon">
@@ -110,6 +111,7 @@ export default function AuthPage({ theme, onThemeChange, onAuthenticated }) {
                 />
               </span>
             </label>
+            </>
           )}
 
           <label className="field">
