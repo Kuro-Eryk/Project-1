@@ -1,0 +1,4 @@
+project_id = "spider-web"
+
+[functions.send-invite-email]
+verify_jwt = true

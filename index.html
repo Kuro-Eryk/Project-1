@@ -1,20 +1,374 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spider Web</title>
-    <script>
-      // Chọn theme trước khi React tải để không nhấp nháy trắng khi tải lại trang.
-      (function () {
-        var savedTheme = localStorage.getItem('spider-web-theme');
-        var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = savedTheme || systemTheme;
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spider Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="logoButton" class="logo-button" type="button" aria-label="Về trang chính Spider Web">
+      <span aria-hidden="true">🕸</span> Spider Web
+    </button>
+    <div class="row topbar-actions">
+      <button id="topLoginButton" type="button" class="secondary">Đăng nhập</button>
+      <button id="topRegisterButton" type="button">Đăng ký</button>
+      <button id="topAppButton" type="button" class="hidden">Vào Spider Web</button>
+      <button id="themeButton" type="button" class="secondary" aria-label="Chuyển sáng tối">☀</button>
+    </div>
+  </header>
+
+  <p id="configError" class="error hidden"></p>
+  <p id="message" class="message hidden" role="status"></p>
+
+  <!-- Landing dài cho khách chưa đăng nhập -->
+  <main id="landingScreen" class="screen landing hidden">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Hồ sơ năng lực sinh viên</p>
+        <h1>Spider Web biến đồ án của bạn thành mạng nhện kỹ năng nhìn thấy được.</h1>
+        <p class="hero-lead">
+          Mỗi đồ án, mỗi link minh chứng, mỗi lần đồng đội và giảng viên chấm điểm
+          đều góp phần dệt nên bức tranh năng lực thật của bạn — rõ ràng, minh bạch
+          và sẵn sàng để giới thiệu với nhà tuyển dụng.
+        </p>
+        <div class="row hero-actions">
+          <button type="button" class="big-button" data-go-auth="register">Tạo tài khoản miễn phí</button>
+          <button type="button" class="big-button secondary" data-go-auth="login">Đăng nhập</button>
+        </div>
+        <div class="hero-points">
+          <span>6 kỹ năng cố định</span>
+          <span>Luật điểm công khai</span>
+          <span>Không AI chấm điểm</span>
+        </div>
+      </div>
+      <div class="hero-art card" aria-hidden="true">
+        <svg viewBox="0 0 420 420" class="hero-web">
+          <polygon points="210,45 353,128 353,293 210,375 67,293 67,128" fill="none" stroke="#93c5fd" stroke-width="2"/>
+          <polygon points="210,100 305,155 305,265 210,320 115,265 115,155" fill="none" stroke="#93c5fd" stroke-width="2"/>
+          <polygon points="210,155 258,183 258,238 210,265 162,238 162,183" fill="none" stroke="#93c5fd" stroke-width="2"/>
+          <path d="M210 45V375M67 128L353 293M353 128L67 293" stroke="#bfdbfe" stroke-width="2"/>
+          <polygon points="210,70 330,150 300,280 210,345 105,270 90,145" fill="rgba(37,99,235,0.35)" stroke="#2563eb" stroke-width="4"/>
+          <circle cx="210" cy="70" r="8" fill="#2563eb"/>
+          <circle cx="330" cy="150" r="8" fill="#16a34a"/>
+          <circle cx="300" cy="280" r="8" fill="#0284c7"/>
+          <circle cx="210" cy="345" r="8" fill="#ca8a04"/>
+          <circle cx="105" cy="270" r="8" fill="#7c3aed"/>
+          <circle cx="90" cy="145" r="8" fill="#db2777"/>
+        </svg>
+        <p><strong>Một mạng nhện. Sáu kỹ năng. Toàn bộ hành trình đồ án của bạn.</strong></p>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <p class="eyebrow">Tính năng chính</p>
+      <h2>Mọi thứ bạn cần để chứng minh năng lực, không chỉ nói về nó</h2>
+      <div class="feature-grid">
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 55,19 55,45 32,58 9,45 9,19" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="32,16 46,24 42,42 32,50 18,40 20,22" fill="rgba(37,99,235,.3)" stroke="currentColor" stroke-width="3"/></svg>
+          <h3>Mạng nhện 6 kỹ năng</h3>
+          <p>Chuyên môn, giải quyết vấn đề, làm việc nhóm, quản lý thời gian, giao tiếp/thuyết trình và tự học/nghiên cứu — tất cả hiện trên một biểu đồ SVG dễ đọc.</p>
+        </article>
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 24h24M20 34h24M20 44h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Đồ án kèm minh chứng</h3>
+          <p>Gắn link sản phẩm, báo cáo, slide hoặc mã nguồn, viết rõ phần việc của bạn và tự khai mức độ. Minh chứng là nền của mọi điểm số.</p>
+        </article>
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 54c2-10 8-15 14-15s12 5 14 15M38 42c7-2 14 2 17 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Mời thành viên kiểu GitHub</h3>
+          <p>Chủ đồ án mời đồng đội bằng email. Thành viên chấp nhận lời mời mới xem được đồ án chung và chấm minh chứng bằng tên thật của mình.</p>
+        </article>
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22 32 10l24 12-24 12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 29v14c0 5 28 5 28 0V29M56 22v16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Giảng viên đánh giá</h3>
+          <p>Giảng viên đã xác thực và được mời có thể chấm từng minh chứng, đồng thời để lại một đánh giá tổng thể cho đồ án.</p>
+        </article>
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 56c3-12 11-18 20-18s17 6 20 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Hồ sơ công khai</h3>
+          <p>Người khác xem được tên, mạng nhện và các đồ án Công khai + Hoàn chỉnh của bạn. Đồ án Riêng tư và Nháp luôn ở ngoài tầm nhìn.</p>
+        </article>
+        <article class="card feature-card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 24h48M18 40h18M18 46h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Portfolio một link</h3>
+          <p>Chọn những đồ án công khai muốn giới thiệu, gom thành một trang portfolio và gửi một đường link duy nhất cho bất kỳ ai.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section split-section">
+      <div>
+        <p class="eyebrow">Cách hoạt động</p>
+        <h2>Từ đồ án đầu tiên đến hồ sơ sẵn sàng chia sẻ</h2>
+        <ol class="steps">
+          <li><strong>Tạo tài khoản và thêm đồ án.</strong> Chọn 2–3 kỹ năng, gắn tối đa 2 minh chứng cho mỗi kỹ năng và viết rõ phần việc của bạn.</li>
+          <li><strong>Quyết định điều bạn muốn công khai.</strong> Đồ án mặc định Riêng tư. Chỉ khi bạn chuyển sang Công khai và đánh dấu Hoàn chỉnh, đồ án mới tính vào mạng nhện.</li>
+          <li><strong>Mời người cùng làm và giảng viên.</strong> Thành viên chấm minh chứng chiếm 30%, giảng viên đã xác thực chiếm 50%, điểm Tự khai của bạn chiếm 20%. Thiếu nguồn nào, trọng số được chia lại công bằng cho nguồn đã có.</li>
+          <li><strong>Xem mạng nhện lớn dần.</strong> Hệ thống đề xuất mức kỹ năng theo luật cố định; bạn là người xác nhận mức chính thức.</li>
+          <li><strong>Chia sẻ hồ sơ hoặc portfolio.</strong> Gửi link cho bạn bè, giảng viên hoặc nhà tuyển dụng — họ xem ngay, không cần tài khoản.</li>
+        </ol>
+      </div>
+      <div class="card score-card">
+        <h3>Điểm minh chứng minh bạch</h3>
+        <div class="score-row"><span>Tự khai</span><strong>20%</strong></div>
+        <div class="bar"><span style="width:20%"></span></div>
+        <div class="score-row"><span>Thành viên</span><strong>30%</strong></div>
+        <div class="bar"><span style="width:30%"></span></div>
+        <div class="score-row"><span>Giảng viên</span><strong>50%</strong></div>
+        <div class="bar"><span style="width:50%"></span></div>
+        <p>Chưa có ai chấm? Điểm Tự khai tạm chiếm 100%. Có thêm người chấm, Spider Web tự chia lại trọng số — nguồn chưa chấm không bao giờ bị tính là 0.</p>
+      </div>
+    </section>
+
+    <section class="landing-section cta-section card">
+      <h2>Sẵn sàng dệt mạng nhện kỹ năng của riêng bạn?</h2>
+      <p>Bắt đầu với một đồ án. Spider Web lo phần biến minh chứng thành hồ sơ năng lực rõ ràng.</p>
+      <div class="row hero-actions">
+        <button type="button" class="big-button" data-go-auth="register">Đăng ký Spider Web</button>
+        <button type="button" class="big-button secondary" data-go-auth="login">Tôi đã có tài khoản</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Màn đăng ký / đăng nhập / quên mật khẩu -->
+  <main id="authScreen" class="screen card narrow hidden">
+    <h1 id="authTitle">Đăng nhập Spider Web</h1>
+    <p id="authIntro">Đăng nhập để quản lý đồ án và xem mạng nhện kỹ năng.</p>
+    <div id="registerFields" class="hidden">
+      <label>Tên hiển thị
+        <input id="displayNameInput" type="text" placeholder="Ví dụ: Nguyễn Văn A">
+      </label>
+      <label>Loại tài khoản
+        <select id="accountTypeInput">
+          <option value="student">Sinh viên</option>
+          <option value="lecturer">Giảng viên</option>
+        </select>
+      </label>
+      <div id="lecturerRegisterFields" class="hidden">
+        <label>Trường / khoa
+          <input id="schoolInput" type="text" placeholder="Ví dụ: Khoa Công nghệ thông tin">
+        </label>
+        <label>Mã giảng viên (nếu có)
+          <input id="lecturerCodeInput" type="text" placeholder="Mã giảng viên">
+        </label>
+        <p class="note">Tài khoản giảng viên cần quản trị viên xác thực trên Supabase trước khi chấm điểm. Đăng ký xong chưa tự có quyền chấm.</p>
+      </div>
+    </div>
+    <label>Email
+      <input id="emailInput" type="email" placeholder="Email">
+    </label>
+    <label>Mật khẩu
+      <input id="passwordInput" type="password" placeholder="Mật khẩu">
+    </label>
+    <div id="newPasswordBox" class="hidden">
+      <label>Mật khẩu mới
+        <input id="newPasswordInput" type="password" placeholder="Mật khẩu mới">
+      </label>
+      <button id="newPasswordButton" type="button">Đặt mật khẩu mới</button>
+    </div>
+    <div class="row">
+      <button id="loginButton" type="button">Đăng nhập</button>
+      <button id="registerButton" type="button" class="secondary">Đăng ký</button>
+      <button id="forgotButton" type="button" class="secondary">Quên mật khẩu</button>
+    </div>
+    <p class="note"><a href="#/">← Về trang giới thiệu Spider Web</a></p>
+  </main>
+
+  <!-- 5 màn nội bộ tuần 3 + khu vực bổ sung sau đăng nhập -->
+  <div id="appScreen" class="screen layout hidden">
+    <nav class="sidebar">
+      <p id="userName"></p>
+      <p id="userRole" class="note"></p>
+      <button type="button" data-page="dashboardPage" data-student-only>Tổng quan</button>
+      <button type="button" data-page="projectsPage" data-student-only>Đồ án</button>
+      <button type="button" data-page="projectFormPage" data-student-only>Thêm đồ án</button>
+      <button type="button" data-page="invitedPage">Đồ án được mời</button>
+      <button type="button" data-page="notificationsPage" id="notificationsNavButton">Thông báo</button>
+      <button type="button" data-page="adminPage" id="adminNavButton" class="hidden">Quản trị</button>
+      <button type="button" data-page="searchPage">Tìm hồ sơ</button>
+      <button type="button" data-page="profilePage">Hồ sơ</button>
+      <button id="logoutButton" type="button" class="secondary">Đăng xuất</button>
+    </nav>
+
+    <main class="content">
+      <section id="dashboardPage" class="page">
+        <h1>Tổng quan mạng nhện kỹ năng</h1>
+        <p class="note">Chỉ đồ án Công khai + Hoàn chỉnh + minh chứng hợp lệ mới tính vào mạng nhện.</p>
+        <div class="card">
+          <svg id="spiderChart" viewBox="0 0 420 420" width="100%" height="420" role="img" aria-label="Mạng nhện kỹ năng của bạn"></svg>
+        </div>
+        <div id="skillList"></div>
+        <div class="card">
+          <h2>Gợi ý kỹ năng cần cải thiện</h2>
+          <p id="suggestionText"></p>
+        </div>
+      </section>
+
+      <section id="projectsPage" class="page hidden">
+        <h1>Danh sách đồ án</h1>
+        <div id="projectList"></div>
+      </section>
+
+      <section id="projectFormPage" class="page hidden">
+        <h1 id="formTitle">Thêm đồ án</h1>
+        <form id="projectForm" class="card">
+          <label>Tên đồ án <input id="projectName" required></label>
+          <label>Môn học <input id="projectSubject"></label>
+          <label>Mô tả <textarea id="projectDescription" rows="3"></textarea></label>
+          <label>Vai trò của bạn <input id="projectRole"></label>
+          <div class="row form-two-columns">
+            <label>Trạng thái
+              <select id="projectStatus">
+                <option value="draft">Nháp</option>
+                <option value="completed">Hoàn chỉnh</option>
+              </select>
+            </label>
+            <label>Hiển thị
+              <select id="projectVisibility">
+                <option value="private" selected>Riêng tư</option>
+                <option value="public">Công khai</option>
+              </select>
+            </label>
+          </div>
+          <p class="note">Mặc định Riêng tư. Chỉ Công khai + Hoàn chỉnh + minh chứng hợp lệ mới tính mạng nhện và hiện trên hồ sơ công khai.</p>
+          <p>Kỹ năng của đồ án (chọn 2–3 kỹ năng)</p>
+          <div id="projectSkills" class="row"></div>
+          <h2>Minh chứng</h2>
+          <div id="evidenceList"></div>
+          <button id="addEvidenceButton" type="button" class="secondary">Thêm minh chứng</button>
+          <div class="row">
+            <button id="saveProjectButton" type="submit">Lưu đồ án</button>
+            <button id="deleteProjectButton" type="button" class="danger hidden">Xóa đồ án</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="invitedPage" class="page hidden">
+        <h1>Đồ án được mời</h1>
+        <p class="note">Lời mời chỉ có hiệu lực khi bạn đăng nhập đúng email được mời và bấm chấp nhận.</p>
+        <h2>Lời mời đang chờ</h2>
+        <div id="pendingInviteList"></div>
+        <h2>Đồ án đã tham gia</h2>
+        <div id="invitedProjectList"></div>
+      </section>
+
+      <section id="notificationsPage" class="page hidden">
+        <h1>Thông báo</h1>
+        <p class="note">Lời mời, điểm chấm và đánh giá tổng thể mới sẽ xuất hiện tại đây.</p>
+        <div id="notificationList"></div>
+      </section>
+
+      <section id="adminPage" class="page hidden">
+        <h1>Quản trị giảng viên</h1>
+        <p class="note">Chỉ quản trị viên đã được cấp quyền trong Supabase mới xem và duyệt được danh sách này.</p>
+        <div id="pendingLecturerList"></div>
+      </section>
+
+      <section id="searchPage" class="page hidden">
+        <h1>Tìm hồ sơ sinh viên</h1>
+        <p class="note">Tìm theo tên hiển thị. Spider Web không hiện email của người khác.</p>
+        <form id="searchForm" class="card">
+          <label>Tên sinh viên
+            <input id="searchInput" type="search" placeholder="Ví dụ: Minh An">
+          </label>
+          <button type="submit">Tìm hồ sơ</button>
+        </form>
+        <div id="searchResults"></div>
+      </section>
+
+      <section id="profilePage" class="page hidden">
+        <h1>Hồ sơ</h1>
+        <form id="profileForm" class="card">
+          <label>Tên hiển thị <input id="profileName"></label>
+          <label>Email <input id="profileEmail" disabled></label>
+          <p id="profileRoleText" class="note"></p>
+          <div id="lecturerProfileFields" class="hidden">
+            <label>Trường / khoa <input id="profileSchool"></label>
+            <label>Mã giảng viên <input id="profileLecturerCode"></label>
+          </div>
+          <div data-student-only>
+            <label>GitHub <input id="profileGithub" placeholder="https://github.com/..."></label>
+            <label>LinkedIn <input id="profileLinkedin" placeholder="https://linkedin.com/in/..."></label>
+            <label>Portfolio <input id="profilePortfolio" placeholder="https://..."></label>
+          </div>
+          <button id="saveProfileButton" type="submit">Lưu hồ sơ</button>
+        </form>
+
+        <section id="portfolioManager" class="card" data-student-only>
+          <h2>Portfolio chia sẻ</h2>
+          <p>Chọn đồ án Công khai + Hoàn chỉnh muốn giới thiệu. Đồ án chuyển sang Riêng tư hoặc Nháp sẽ tự biến mất khỏi link portfolio.</p>
+          <div id="portfolioProjectChoices"></div>
+          <label>Link portfolio của bạn
+            <input id="portfolioShareLink" readonly placeholder="Lưu lựa chọn để tạo link">
+          </label>
+          <div class="row">
+            <button id="savePortfolioButton" type="button">Lưu portfolio</button>
+            <button id="copyPortfolioButton" type="button" class="secondary">Sao chép link</button>
+            <button id="openMyPublicProfileButton" type="button" class="secondary">Xem hồ sơ công khai của tôi</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hồ sơ công khai -->
+  <main id="publicProfileScreen" class="screen page-shell hidden">
+    <button type="button" class="secondary back-button" data-back>← Quay lại</button>
+    <section class="card public-profile-head">
+      <div>
+        <p class="eyebrow">Hồ sơ công khai Spider Web</p>
+        <h1 id="publicProfileName">Đang tải hồ sơ...</h1>
+        <div id="publicProfileLinks" class="row"></div>
+      </div>
+      <svg id="publicSpiderChart" viewBox="0 0 420 420" width="100%" height="420" role="img" aria-label="Mạng nhện kỹ năng công khai"></svg>
+    </section>
+    <div id="publicSkillList"></div>
+    <h2>Đồ án công khai</h2>
+    <div id="publicProjectList"></div>
+    <h2>Bình luận ẩn danh</h2>
+    <p class="note">Bình luận ẩn danh không ảnh hưởng điểm và không hiện người viết.</p>
+    <div id="anonymousCommentList"></div>
+  </main>
+
+  <!-- Chi tiết đồ án -->
+  <main id="projectDetailScreen" class="screen page-shell hidden">
+    <button type="button" class="secondary back-button" data-back>← Quay lại</button>
+    <div id="projectDetailContent"></div>
+  </main>
+
+  <!-- Portfolio chia sẻ -->
+  <main id="portfolioScreen" class="screen page-shell hidden">
+    <button type="button" class="secondary back-button" data-back>← Quay lại</button>
+    <section class="card">
+      <p class="eyebrow">Portfolio Spider Web</p>
+      <h1 id="portfolioOwnerName">Đang tải portfolio...</h1>
+      <div id="portfolioOwnerLinks" class="row"></div>
+    </section>
+    <div id="portfolioProjectList"></div>
+  </main>
+
+  <!-- Hỏi bình luận ẩn danh sau khi đánh giá -->
+  <div id="anonymousPrompt" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="anonymousPromptTitle">
+    <div class="modal-card card">
+      <h2 id="anonymousPromptTitle"></h2>
+      <p class="note">Bạn có thể bỏ qua. Nếu viết, bình luận luôn ẩn danh và không ảnh hưởng điểm. Mỗi người chỉ có một bình luận cho một người; viết lại sẽ sửa bản cũ.</p>
+      <label>Nội dung bình luận
+        <textarea id="anonymousCommentInput" rows="4" maxlength="1000" placeholder="Viết nhận xét của bạn..."></textarea>
+      </label>
+      <div class="row">
+        <button id="saveAnonymousCommentButton" type="button">Để lại bình luận ẩn danh</button>
+        <button id="skipAnonymousCommentButton" type="button" class="secondary">Bỏ qua</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/full.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
