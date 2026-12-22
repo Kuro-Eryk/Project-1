@@ -25,11 +25,15 @@ async function runWithButton(button, action) {
   if (!button || button.disabled) return;
   const oldText = button.textContent;
   button.disabled = true;
+  button.classList.add("is-loading");
+  button.setAttribute("aria-busy", "true");
   button.textContent = "Đang xử lý...";
   try {
     await action();
   } finally {
     button.disabled = false;
+    button.classList.remove("is-loading");
+    button.removeAttribute("aria-busy");
     button.textContent = oldText;
   }
 }
@@ -49,6 +53,57 @@ function safeHttpUrl(value) {
     return "";
   }
   return "";
+}
+
+// Avatar chỉ nhận link HTTPS hoặc ảnh nhỏ đã nén thành data URL.
+// Giới hạn này khớp guard trong supabase/schema.sql.
+const AVATAR_MAX_LENGTH = 180000;
+function safeAvatarUrl(value) {
+  const cleanValue = (value || "").trim();
+  if (!cleanValue || cleanValue.length > AVATAR_MAX_LENGTH) return "";
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(cleanValue)) {
+    return cleanValue;
+  }
+  if (cleanValue.length > 2048) return "";
+  try {
+    const url = new URL(cleanValue);
+    if (url.protocol === "https:" && url.hostname && !url.username && !url.password) {
+      return url.href;
+    }
+  } catch (error) {
+    return "";
+  }
+  return "";
+}
+
+function avatarInitials(displayName) {
+  const words = (displayName || "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "SW";
+  const first = words[0].charAt(0);
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
+  return (first + last).toLocaleUpperCase("vi-VN");
+}
+
+// Vẽ ảnh vào một ô avatar có sẵn; lỗi tải ảnh thì quay về chữ cái đầu.
+function renderAvatarInto(box, displayName, avatarUrl) {
+  if (!box) return;
+  box.innerHTML = "";
+  box.textContent = avatarInitials(displayName);
+  const safeUrl = safeAvatarUrl(avatarUrl);
+  if (!safeUrl) return;
+  const image = document.createElement("img");
+  image.alt = "";
+  image.referrerPolicy = "no-referrer";
+  image.onerror = function () { image.remove(); };
+  image.src = safeUrl;
+  box.appendChild(image);
+}
+
+function makeAvatar(displayName, avatarUrl, sizeClass) {
+  const box = makeElement("span", null, "avatar " + (sizeClass || "avatar-medium"));
+  box.setAttribute("aria-hidden", "true");
+  renderAvatarInto(box, displayName, avatarUrl);
+  return box;
 }
 
 function makeExternalLink(text, value) {
@@ -100,17 +155,19 @@ function renderProfileLinks(container, profile) {
 
 function makeProjectCard(project, extraText) {
   const card = makeElement("article", null, "card project-card");
-  card.appendChild(makeElement("h3", project.name));
-  const meta = makeElement("p");
+  card.dataset.status = project.status || "";
+  card.dataset.visibility = project.visibility || "";
+  card.appendChild(makeElement("h3", project.name, "project-title"));
+  const meta = makeElement("p", null, "project-meta");
   meta.textContent = [project.subject, project.role, extraText].filter(Boolean).join(" · ");
   card.appendChild(meta);
-  const badges = makeElement("p", null, "row");
-  addBadge(badges, statusText(project), project.status === "draft" ? "draft" : "");
-  addBadge(badges, visibilityText(project), project.visibility === "private" ? "private" : "");
+  const badges = makeElement("p", null, "row project-badges");
+  addBadge(badges, statusText(project), project.status === "draft" ? "draft" : "completed");
+  addBadge(badges, visibilityText(project), project.visibility === "private" ? "private" : "public");
   card.appendChild(badges);
-  if (project.description) card.appendChild(makeElement("p", project.description));
-  card.appendChild(makeElement("p", (project.skills || []).join(", ")));
-  const button = makeElement("button", "Xem chi tiết");
+  if (project.description) card.appendChild(makeElement("p", project.description, "project-description"));
+  card.appendChild(makeElement("p", (project.skills || []).join(" · "), "project-skills"));
+  const button = makeElement("button", "Xem chi tiết", "secondary project-detail-button");
   button.type = "button";
   button.onclick = function () {
     window.location.hash = "#/project/" + project.id;
@@ -135,7 +192,7 @@ function startNotificationSubscription() {
       myNotifications = result.data || [];
       renderNotifications();
       const unreadCount = myNotifications.filter(function (item) { return !item.is_read; }).length;
-      document.getElementById("notificationsNavButton").textContent = unreadCount
+      document.getElementById("notificationsNavButton").lastElementChild.textContent = unreadCount
         ? "Thông báo (" + unreadCount + ")" : "Thông báo";
     })
     .subscribe();
@@ -146,7 +203,7 @@ function renderNotifications() {
   if (!box) return;
   box.innerHTML = "";
   if (!myNotifications || myNotifications.length === 0) {
-    box.appendChild(makeElement("p", "Chưa có thông báo mới."));
+    box.appendChild(makeElement("p", "Chưa có thông báo mới.", "empty-state"));
     return;
   }
   for (const item of myNotifications) {
@@ -164,7 +221,7 @@ function renderNotifications() {
         else {
           item.is_read = true;
           const unreadCount = myNotifications.filter(function (notice) { return !notice.is_read; }).length;
-          document.getElementById("notificationsNavButton").textContent = unreadCount
+          document.getElementById("notificationsNavButton").lastElementChild.textContent = unreadCount
             ? "Thông báo (" + unreadCount + ")" : "Thông báo";
         }
       }
@@ -234,11 +291,37 @@ function bindFullEvents() {
   document.getElementById("topRegisterButton").onclick = function () {
     window.location.hash = "#/register";
   };
-  document.getElementById("topAppButton").onclick = function () {
-    window.location.hash = isLecturer() ? "#/invited" : "#/dashboard";
+  document.getElementById("topAppButton").onclick = function (event) {
+    event.preventDefault();
+    window.location.hash = currentUser ? "#/profile" : "#/login";
   };
-  document.getElementById("logoButton").onclick = function () {
-    window.location.hash = "#/";
+  function goHome() {
+    if (window.location.hash === "#/") routeFromHash();
+    else window.location.hash = "#/";
+  }
+  document.getElementById("logoButton").onclick = goHome;
+  document.getElementById("topHomeButton").onclick = goHome;
+  document.getElementById("sidebarHomeButton").onclick = goHome;
+  document.querySelectorAll("[data-home]").forEach(function (button) {
+    button.onclick = goHome;
+  });
+  document.querySelectorAll("[data-account]").forEach(function (button) {
+    button.onclick = function () {
+      window.location.hash = currentUser ? homeHash() : "#/login";
+    };
+  });
+  function goSearch() {
+    // Khách bấm Tìm hồ sơ sẽ được route đưa sang đăng nhập; đã đăng nhập mở thẳng trang tìm.
+    if (window.location.hash === "#/search") routeFromHash();
+    else window.location.hash = "#/search";
+  }
+  document.querySelectorAll("[data-search-profiles]").forEach(function (button) {
+    button.onclick = goSearch;
+  });
+  document.getElementById("portfolioCodeForm").onsubmit = function (event) {
+    event.preventDefault();
+    const code = document.getElementById("portfolioCodeInput").value.trim();
+    if (code) window.location.hash = "#/portfolio/" + encodeURIComponent(code);
   };
   document.querySelectorAll("[data-back]").forEach(function (button) {
     button.onclick = function () {
@@ -360,12 +443,15 @@ async function searchProfiles(keyword) {
   if (result.error) return showMessage(result.error.message);
   const profiles = result.data || [];
   if (profiles.length === 0) {
-    box.appendChild(makeElement("p", "Không tìm thấy hồ sơ sinh viên nào với tên này."));
+    box.appendChild(makeElement("p", "Không tìm thấy hồ sơ sinh viên nào với tên này.", "empty-state"));
     return;
   }
   for (const profile of profiles) {
     const card = makeElement("article", null, "card project-card");
-    card.appendChild(makeElement("h3", profile.display_name));
+    const head = makeElement("div", null, "search-profile-head");
+    head.appendChild(makeAvatar(profile.display_name, profile.avatar_url, "avatar-medium"));
+    head.appendChild(makeElement("h3", profile.display_name));
+    card.appendChild(head);
     const button = makeElement("button", "Xem hồ sơ công khai");
     button.type = "button";
     button.onclick = function () {
@@ -384,6 +470,7 @@ async function renderPublicProfile(userId) {
   const projectBox = document.getElementById("publicProjectList");
   const commentBox = document.getElementById("anonymousCommentList");
   nameBox.textContent = "Đang tải hồ sơ...";
+  renderAvatarInto(document.getElementById("publicProfileAvatar"), "", "");
   linksBox.innerHTML = "";
   skillBox.innerHTML = "";
   projectBox.innerHTML = "";
@@ -395,6 +482,7 @@ async function renderPublicProfile(userId) {
   if (!isCurrentPublicPageRequest(request)) return;
   if (result.error || !result.data) {
     nameBox.textContent = "Không tìm thấy hồ sơ";
+    renderAvatarInto(document.getElementById("publicProfileAvatar"), "", "");
     projectBox.appendChild(makeElement("p", result.error ? result.error.message : "Hồ sơ không tồn tại."));
     drawSpiderChart(document.getElementById("publicSpiderChart"),
       SKILLS.map(function (skill) { return { skill: skill, score: 0, level: 0 }; }));
@@ -403,6 +491,8 @@ async function renderPublicProfile(userId) {
 
   const profile = result.data.profile;
   nameBox.textContent = profile.display_name;
+  renderAvatarInto(document.getElementById("publicProfileAvatar"),
+    profile.display_name, profile.avatar_url);
   renderProfileLinks(linksBox, profile);
 
   const skillScores = SKILLS.map(function (skill) {
@@ -457,6 +547,7 @@ async function renderPortfolio(shareCode) {
   const linksBox = document.getElementById("portfolioOwnerLinks");
   const projectBox = document.getElementById("portfolioProjectList");
   ownerBox.textContent = "Đang tải portfolio...";
+  renderAvatarInto(document.getElementById("portfolioOwnerAvatar"), "", "");
   linksBox.innerHTML = "";
   projectBox.innerHTML = "";
 
@@ -466,10 +557,13 @@ async function renderPortfolio(shareCode) {
   if (!isCurrentPublicPageRequest(request)) return;
   if (result.error || !result.data) {
     ownerBox.textContent = "Không tìm thấy portfolio";
+    renderAvatarInto(document.getElementById("portfolioOwnerAvatar"), "", "");
     projectBox.appendChild(makeElement("p", result.error ? result.error.message : "Link portfolio không đúng."));
     return;
   }
   ownerBox.textContent = "Portfolio của " + result.data.owner.display_name;
+  renderAvatarInto(document.getElementById("portfolioOwnerAvatar"),
+    result.data.owner.display_name, result.data.owner.avatar_url);
   renderProfileLinks(linksBox, result.data.owner);
   const selectedProjects = result.data.projects || [];
   if (selectedProjects.length === 0) {
@@ -566,7 +660,8 @@ async function renderProjectDetail(projectId) {
 
   const head = makeElement("section", null, "card project-card");
   head.appendChild(makeElement("h1", project.name));
-  const ownerLine = makeElement("p");
+  const ownerLine = makeElement("p", null, "owner-identity");
+  ownerLine.appendChild(makeAvatar(owner.display_name, owner.avatar_url, "avatar-small"));
   ownerLine.appendChild(document.createTextNode("Chủ đồ án: "));
   const ownerLink = document.createElement("a");
   ownerLink.textContent = owner.display_name;
@@ -574,9 +669,9 @@ async function renderProjectDetail(projectId) {
   ownerLine.appendChild(ownerLink);
   head.appendChild(ownerLine);
   head.appendChild(makeElement("p", [project.subject, project.role].filter(Boolean).join(" · ")));
-  const badges = makeElement("p", null, "row");
-  addBadge(badges, statusText(project), project.status === "draft" ? "draft" : "");
-  addBadge(badges, visibilityText(project), project.visibility === "private" ? "private" : "");
+  const badges = makeElement("p", null, "row project-badges");
+  addBadge(badges, statusText(project), project.status === "draft" ? "draft" : "completed");
+  addBadge(badges, visibilityText(project), project.visibility === "private" ? "private" : "public");
   if (currentDetail.my_invite_role) {
     addBadge(badges, currentDetail.my_invite_role === "lecturer" ? "Giảng viên được mời" : "Thành viên");
   }

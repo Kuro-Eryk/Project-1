@@ -3,19 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spider Web</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#f3f1fb">
+  <meta name="description" content="Spider Web giúp sinh viên quản lý đồ án, minh chứng và theo dõi năng lực qua mạng nhện 6 kỹ năng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Spider Web — Hồ sơ năng lực sinh viên</title>
+  <link rel="stylesheet" href="css/style.css?v=20261222-avatar-v7">
 </head>
 <body>
   <header class="topbar">
     <button id="logoButton" class="logo-button" type="button" aria-label="Về trang chính Spider Web">
-      <span aria-hidden="true">🕸</span> Spider Web
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2M16 3 9 9l7 7 7-7-7-6ZM29 16l-6-7-7 7 7 7 6-7ZM16 29l-7-6 7-7 7 7-7 6ZM3 16l6-7 7 7-7 7-6-7Z"/></svg>
+      </span><span>Spider <b>Web</b></span>
     </button>
     <div class="row topbar-actions">
+      <button id="topHomeButton" type="button" class="secondary">Trang đầu</button>
       <button id="topLoginButton" type="button" class="secondary">Đăng nhập</button>
       <button id="topRegisterButton" type="button">Đăng ký</button>
-      <button id="topAppButton" type="button" class="hidden">Vào Spider Web</button>
-      <button id="themeButton" type="button" class="secondary" aria-label="Chuyển sáng tối">☀</button>
+      <a id="topAppButton" href="#/profile" class="account-chip hidden" aria-label="Mở quản lý tài khoản">
+        <span id="topAvatar" class="avatar avatar-small" aria-hidden="true">SW</span>
+        <span id="topAccountName" class="account-chip-name">Tài khoản</span>
+      </a>
+      <button id="themeButton" type="button" class="secondary icon-button" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -36,28 +49,48 @@
         <div class="row hero-actions">
           <button type="button" class="big-button" data-go-auth="register">Tạo tài khoản miễn phí</button>
           <button type="button" class="big-button secondary" data-go-auth="login">Đăng nhập</button>
+          <button id="landingAccountButton" type="button" class="big-button hidden" data-account>Vào tài khoản</button>
         </div>
         <div class="hero-points">
-          <span>6 kỹ năng cố định</span>
-          <span>Luật điểm công khai</span>
-          <span>Không AI chấm điểm</span>
+          <span>Theo dõi tiến bộ qua từng đồ án</span>
+          <span>Minh chứng thật, điểm rõ ràng</span>
+          <span>Đồng đội và giảng viên cùng đánh giá</span>
         </div>
       </div>
       <div class="hero-art card" aria-hidden="true">
         <svg viewBox="0 0 420 420" class="hero-web">
-          <polygon points="210,45 353,128 353,293 210,375 67,293 67,128" fill="none" stroke="#93c5fd" stroke-width="2"/>
-          <polygon points="210,100 305,155 305,265 210,320 115,265 115,155" fill="none" stroke="#93c5fd" stroke-width="2"/>
-          <polygon points="210,155 258,183 258,238 210,265 162,238 162,183" fill="none" stroke="#93c5fd" stroke-width="2"/>
-          <path d="M210 45V375M67 128L353 293M353 128L67 293" stroke="#bfdbfe" stroke-width="2"/>
-          <polygon points="210,70 330,150 300,280 210,345 105,270 90,145" fill="rgba(37,99,235,0.35)" stroke="#2563eb" stroke-width="4"/>
-          <circle cx="210" cy="70" r="8" fill="#2563eb"/>
-          <circle cx="330" cy="150" r="8" fill="#16a34a"/>
-          <circle cx="300" cy="280" r="8" fill="#0284c7"/>
-          <circle cx="210" cy="345" r="8" fill="#ca8a04"/>
-          <circle cx="105" cy="270" r="8" fill="#7c3aed"/>
-          <circle cx="90" cy="145" r="8" fill="#db2777"/>
+          <polygon points="210,45 353,128 353,293 210,375 67,293 67,128" fill="none" stroke="var(--radar-grid)" stroke-width="2"/>
+          <polygon points="210,100 305,155 305,265 210,320 115,265 115,155" fill="none" stroke="var(--radar-grid)" stroke-width="2"/>
+          <polygon points="210,155 258,183 258,238 210,265 162,238 162,183" fill="none" stroke="var(--radar-grid)" stroke-width="2"/>
+          <path d="M210 45V375M67 128L353 293M353 128L67 293" stroke="var(--line)" stroke-width="2"/>
+          <polygon points="210,70 330,150 300,280 210,345 105,270 90,145" fill="var(--radar-fill)" fill-opacity="0.20" stroke="var(--radar-stroke)" stroke-width="4"/>
+          <circle cx="210" cy="70" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="330" cy="150" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="300" cy="280" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="210" cy="345" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="105" cy="270" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="90" cy="145" r="8" fill="var(--radar-point)" stroke="var(--surface)" stroke-width="2"/>
         </svg>
         <p><strong>Một mạng nhện. Sáu kỹ năng. Toàn bộ hành trình đồ án của bạn.</strong></p>
+      </div>
+    </section>
+
+    <section class="landing-section explore-section" aria-labelledby="exploreTitle">
+      <p class="eyebrow">Khám phá</p>
+      <h2 id="exploreTitle">Tìm hồ sơ hoặc mở portfolio được chia sẻ</h2>
+      <div class="explore-grid">
+        <article class="card explore-card">
+          <h3>Tìm hồ sơ sinh viên</h3>
+          <p>Tìm theo tên hiển thị để xem mạng nhện và đồ án công khai. Bạn cần đăng nhập để tìm hồ sơ.</p>
+          <button type="button" data-search-profiles>Tìm hồ sơ</button>
+        </article>
+        <form id="portfolioCodeForm" class="card explore-card">
+          <h3>Mở portfolio bằng mã</h3>
+          <label>Mã portfolio
+            <input id="portfolioCodeInput" type="text" placeholder="Ví dụ: demo-minh-an" autocomplete="off">
+          </label>
+          <button type="submit" class="secondary">Mở portfolio</button>
+        </form>
       </div>
     </section>
 
@@ -66,7 +99,7 @@
       <h2>Mọi thứ bạn cần để chứng minh năng lực, không chỉ nói về nó</h2>
       <div class="feature-grid">
         <article class="card feature-card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 55,19 55,45 32,58 9,45 9,19" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="32,16 46,24 42,42 32,50 18,40 20,22" fill="rgba(37,99,235,.3)" stroke="currentColor" stroke-width="3"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 55,19 55,45 32,58 9,45 9,19" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="32,16 46,24 42,42 32,50 18,40 20,22" fill="var(--radar-fill)" fill-opacity="0.22" stroke="currentColor" stroke-width="3"/></svg>
           <h3>Mạng nhện 6 kỹ năng</h3>
           <p>Chuyên môn, giải quyết vấn đề, làm việc nhóm, quản lý thời gian, giao tiếp/thuyết trình và tự học/nghiên cứu — tất cả hiện trên một biểu đồ SVG dễ đọc.</p>
         </article>
@@ -136,6 +169,11 @@
   <main id="authScreen" class="screen card narrow hidden">
     <h1 id="authTitle">Đăng nhập Spider Web</h1>
     <p id="authIntro">Đăng nhập để quản lý đồ án và xem mạng nhện kỹ năng.</p>
+    <div id="authTabs" class="auth-tabs" data-mode="login" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
+      <span class="auth-tab-pill" aria-hidden="true"></span>
+      <button id="loginTabButton" type="button" class="auth-tab active" role="tab" aria-selected="true">Đăng nhập</button>
+      <button id="registerTabButton" type="button" class="auth-tab" role="tab" aria-selected="false">Đăng ký</button>
+    </div>
     <div id="registerFields" class="hidden">
       <label>Tên hiển thị
         <input id="displayNameInput" type="text" placeholder="Ví dụ: Nguyễn Văn A">
@@ -157,11 +195,14 @@
       </div>
     </div>
     <label>Email
-      <input id="emailInput" type="email" placeholder="Email">
+      <input id="emailInput" type="email" placeholder="Email" autocomplete="email">
     </label>
     <label>Mật khẩu
-      <input id="passwordInput" type="password" placeholder="Mật khẩu">
+      <input id="passwordInput" type="password" placeholder="Mật khẩu" autocomplete="current-password">
     </label>
+    <div id="forgotRow" class="forgot-row">
+      <button id="forgotButton" type="button" class="link-button">Quên mật khẩu?</button>
+    </div>
     <div id="newPasswordBox" class="hidden">
       <label>Mật khẩu mới
         <input id="newPasswordInput" type="password" placeholder="Mật khẩu mới">
@@ -171,54 +212,87 @@
     <div class="row">
       <button id="loginButton" type="button">Đăng nhập</button>
       <button id="registerButton" type="button" class="secondary">Đăng ký</button>
-      <button id="forgotButton" type="button" class="secondary">Quên mật khẩu</button>
     </div>
     <p class="note"><a href="#/">← Về trang giới thiệu Spider Web</a></p>
   </main>
 
   <!-- 5 màn nội bộ tuần 3 + khu vực bổ sung sau đăng nhập -->
   <div id="appScreen" class="screen layout hidden">
-    <nav class="sidebar">
-      <p id="userName"></p>
-      <p id="userRole" class="note"></p>
-      <button type="button" data-page="dashboardPage" data-student-only>Tổng quan</button>
-      <button type="button" data-page="projectsPage" data-student-only>Đồ án</button>
-      <button type="button" data-page="projectFormPage" data-student-only>Thêm đồ án</button>
-      <button type="button" data-page="invitedPage">Đồ án được mời</button>
-      <button type="button" data-page="notificationsPage" id="notificationsNavButton">Thông báo</button>
-      <button type="button" data-page="adminPage" id="adminNavButton" class="hidden">Quản trị</button>
-      <button type="button" data-page="searchPage">Tìm hồ sơ</button>
-      <button type="button" data-page="profilePage">Hồ sơ</button>
-      <button id="logoutButton" type="button" class="secondary">Đăng xuất</button>
+    <nav class="sidebar" aria-label="Điều hướng chính">
+      <button id="sidebarHomeButton" type="button" class="sidebar-brand" aria-label="Về trang đầu Spider Web">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2M16 3 9 9l7 7 7-7-7-6ZM29 16l-6-7-7 7 7 7 6-7ZM16 29l-7-6 7-7 7 7-7 6ZM3 16l6-7 7 7-7 7-6-7Z"/></svg>
+        </span>
+        <span>Spider <b>Web</b></span>
+      </button>
+      <button type="button" class="sidebar-user" data-page="profilePage" aria-label="Mở quản lý tài khoản">
+        <span id="sidebarAvatar" class="avatar user-avatar" aria-hidden="true">SW</span>
+        <span class="user-meta"><span id="userName"></span><span id="userRole" class="note"></span></span>
+      </button>
+      <p class="nav-caption">KHÔNG GIAN LÀM VIỆC</p>
+      <div class="nav-links">
+        <button type="button" data-home><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg></span><span>Trang đầu</span></button>
+        <button type="button" data-page="dashboardPage" data-student-only><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg></span><span>Tổng quan</span></button>
+        <button type="button" data-page="projectsPage" data-student-only><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></span><span>Đồ án</span></button>
+        <button type="button" data-page="projectFormPage" data-student-only><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Thêm đồ án</span></button>
+        <button type="button" data-page="invitedPage"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.7-3.6 2.7-5.4 5.5-5.4S13.8 16.4 14.5 20M16 5.2a3.5 3.5 0 0 1 0 6.1M17.5 14.9c1.7.7 2.7 2.4 3.1 5.1"/></svg></span><span>Đồ án được mời</span></button>
+        <button type="button" data-page="notificationsPage" id="notificationsNavButton"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 19a2.2 2.2 0 0 0 4 0"/></svg></span><span>Thông báo</span></button>
+        <button type="button" data-page="adminPage" id="adminNavButton" class="hidden"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Quản trị</span></button>
+        <button type="button" data-page="profilePage"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.9-4 3.8-6 7.5-6s6.6 2 7.5 6"/></svg></span><span>Hồ sơ</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <p class="sidebar-footnote">Theo dõi năng lực bằng minh chứng thực tế.</p>
+        <button id="logoutButton" type="button" class="secondary logout-button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg></span><span>Đăng xuất</span></button>
+      </div>
     </nav>
 
     <main class="content">
       <section id="dashboardPage" class="page">
-        <h1>Tổng quan mạng nhện kỹ năng</h1>
-        <p class="note">Chỉ đồ án Công khai + Hoàn chỉnh + minh chứng hợp lệ mới tính vào mạng nhện.</p>
-        <div class="card">
+        <div class="page-heading">
+          <div><p class="eyebrow">TỔNG QUAN NĂNG LỰC</p><h1>Tổng quan mạng nhện kỹ năng</h1>
+          <p class="note">Theo dõi sự phát triển của bạn qua từng đồ án và minh chứng.</p></div>
+          <button type="button" class="heading-action" data-page="projectFormPage">Thêm đồ án</button>
+        </div>
+        <div class="dashboard-overview">
+        <div class="card dashboard-chart">
+          <div class="section-heading"><div><h2>Bản đồ kỹ năng</h2><p class="note">Chỉ đồ án Công khai + Hoàn chỉnh có minh chứng hợp lệ mới được tính.</p></div><span class="chart-scale">THANG ĐIỂM 0–3</span></div>
           <svg id="spiderChart" viewBox="0 0 420 420" width="100%" height="420" role="img" aria-label="Mạng nhện kỹ năng của bạn"></svg>
         </div>
-        <div id="skillList"></div>
-        <div class="card">
-          <h2>Gợi ý kỹ năng cần cải thiện</h2>
+        <section class="skill-section">
+          <div class="section-heading"><div><h2>Chi tiết 6 kỹ năng</h2><p class="note">Mức đề xuất được tính từ minh chứng hiện có.</p></div></div>
+          <div id="skillList"></div>
+        </section>
+        </div>
+        <div class="card suggestion-card">
+          <div class="suggestion-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></div><div>
+          <h2>Gợi ý phát triển</h2>
           <p id="suggestionText"></p>
+          </div>
         </div>
       </section>
 
       <section id="projectsPage" class="page hidden">
-        <h1>Danh sách đồ án</h1>
-        <div id="projectList"></div>
+        <div class="page-heading"><div><p class="eyebrow">THƯ VIỆN CÁ NHÂN</p><h1>Đồ án của tôi</h1><p class="note">Quản lý sản phẩm, vai trò và minh chứng đóng góp.</p></div><button type="button" class="heading-action" data-page="projectFormPage">Thêm đồ án</button></div>
+        <div id="projectList" class="project-grid"></div>
       </section>
 
       <section id="projectFormPage" class="page hidden">
-        <h1 id="formTitle">Thêm đồ án</h1>
-        <form id="projectForm" class="card">
-          <label>Tên đồ án <input id="projectName" required></label>
-          <label>Môn học <input id="projectSubject"></label>
-          <label>Mô tả <textarea id="projectDescription" rows="3"></textarea></label>
-          <label>Vai trò của bạn <input id="projectRole"></label>
-          <div class="row form-two-columns">
+        <div class="page-heading"><div><p class="eyebrow">HỒ SƠ ĐÓNG GÓP</p><h1 id="formTitle">Thêm đồ án</h1><p class="note">Ghi lại phần việc của bạn và đính kèm minh chứng cụ thể.</p></div></div>
+        <form id="projectForm" class="card project-form">
+          <section class="form-section">
+            <div class="form-section-heading"><span class="step-number">01</span><div><h2>Thông tin cơ bản</h2><p class="note">Giới thiệu ngắn gọn về đồ án và vai trò của bạn.</p></div></div>
+            <div class="form-fields">
+              <label>Tên đồ án <input id="projectName" required placeholder="Ví dụ: Hệ thống quản lý thư viện"></label>
+              <div class="row form-two-columns">
+                <label>Môn học <input id="projectSubject" placeholder="Tên môn học"></label>
+                <label>Vai trò của bạn <input id="projectRole" placeholder="Ví dụ: Frontend Developer"></label>
+              </div>
+              <label>Mô tả <textarea id="projectDescription" rows="3" placeholder="Mục tiêu và phạm vi chính của đồ án..."></textarea></label>
+            </div>
+          </section>
+          <section class="form-section">
+            <div class="form-section-heading"><span class="step-number">02</span><div><h2>Trạng thái và hiển thị</h2><p class="note">Kiểm soát việc đồ án xuất hiện trên hồ sơ và mạng nhện.</p></div></div>
+            <div class="row form-two-columns">
             <label>Trạng thái
               <select id="projectStatus">
                 <option value="draft">Nháp</option>
@@ -226,28 +300,33 @@
               </select>
             </label>
             <label>Hiển thị
-              <select id="projectVisibility">
+              <select id="projectVisibility" aria-describedby="projectVisibilityHint">
                 <option value="private" selected>Riêng tư</option>
                 <option value="public">Công khai</option>
               </select>
             </label>
           </div>
-          <p class="note">Mặc định Riêng tư. Chỉ Công khai + Hoàn chỉnh + minh chứng hợp lệ mới tính mạng nhện và hiện trên hồ sơ công khai.</p>
-          <p>Kỹ năng của đồ án (chọn 2–3 kỹ năng)</p>
-          <div id="projectSkills" class="row"></div>
-          <h2>Minh chứng</h2>
-          <div id="evidenceList"></div>
-          <button id="addEvidenceButton" type="button" class="secondary">Thêm minh chứng</button>
-          <div class="row">
+            <p class="form-hint" id="projectVisibilityHint">Mặc định Riêng tư. Chỉ đồ án Công khai + Hoàn chỉnh + minh chứng hợp lệ mới được tính vào mạng nhện và hồ sơ công khai.</p>
+          </section>
+          <section class="form-section">
+            <div class="form-section-heading"><span class="step-number">03</span><div><h2>Kỹ năng liên quan</h2><p class="note">Chọn 2–3 kỹ năng phản ánh phần việc của bạn trong đồ án.</p></div></div>
+            <div id="projectSkills" class="skill-choices"></div>
+          </section>
+          <section class="form-section">
+            <div class="form-section-heading"><span class="step-number">04</span><div><h2>Minh chứng đóng góp</h2><p class="note">Thêm liên kết và mô tả cụ thể phần việc bạn đã thực hiện.</p></div></div>
+            <div id="evidenceList"></div>
+            <button id="addEvidenceButton" type="button" class="secondary add-evidence-button">Thêm minh chứng</button>
+          </section>
+          <div class="form-actions">
             <button id="saveProjectButton" type="submit">Lưu đồ án</button>
             <button id="deleteProjectButton" type="button" class="danger hidden">Xóa đồ án</button>
           </div>
+          <p id="projectFormMessage" class="form-message hidden" role="alert"></p>
         </form>
       </section>
 
       <section id="invitedPage" class="page hidden">
-        <h1>Đồ án được mời</h1>
-        <p class="note">Lời mời chỉ có hiệu lực khi bạn đăng nhập đúng email được mời và bấm chấp nhận.</p>
+        <div class="page-heading"><div><p class="eyebrow">CỘNG TÁC</p><h1>Đồ án được mời</h1><p class="note">Lời mời chỉ có hiệu lực khi bạn đăng nhập đúng email được mời và bấm chấp nhận.</p></div></div>
         <h2>Lời mời đang chờ</h2>
         <div id="pendingInviteList"></div>
         <h2>Đồ án đã tham gia</h2>
@@ -255,20 +334,17 @@
       </section>
 
       <section id="notificationsPage" class="page hidden">
-        <h1>Thông báo</h1>
-        <p class="note">Lời mời, điểm chấm và đánh giá tổng thể mới sẽ xuất hiện tại đây.</p>
+        <div class="page-heading"><div><p class="eyebrow">CẬP NHẬT</p><h1>Thông báo</h1><p class="note">Lời mời, điểm chấm và đánh giá tổng thể mới sẽ xuất hiện tại đây.</p></div></div>
         <div id="notificationList"></div>
       </section>
 
       <section id="adminPage" class="page hidden">
-        <h1>Quản trị giảng viên</h1>
-        <p class="note">Chỉ quản trị viên đã được cấp quyền trong Supabase mới xem và duyệt được danh sách này.</p>
+        <div class="page-heading"><div><p class="eyebrow">QUẢN TRỊ</p><h1>Quản trị giảng viên</h1><p class="note">Chỉ quản trị viên đã được cấp quyền trong Supabase mới xem và duyệt được danh sách này.</p></div></div>
         <div id="pendingLecturerList"></div>
       </section>
 
       <section id="searchPage" class="page hidden">
-        <h1>Tìm hồ sơ sinh viên</h1>
-        <p class="note">Tìm theo tên hiển thị. Spider Web không hiện email của người khác.</p>
+        <div class="page-heading"><div><p class="eyebrow">KHÁM PHÁ</p><h1>Tìm hồ sơ sinh viên</h1><p class="note">Tìm theo tên hiển thị. Spider Web không hiện email của người khác.</p></div><div class="row heading-actions"><button type="button" class="secondary" data-home>Trang đầu</button><button type="button" data-account>Vào tài khoản</button></div></div>
         <form id="searchForm" class="card">
           <label>Tên sinh viên
             <input id="searchInput" type="search" placeholder="Ví dụ: Minh An">
@@ -279,8 +355,24 @@
       </section>
 
       <section id="profilePage" class="page hidden">
-        <h1>Hồ sơ</h1>
+        <div class="page-heading"><div><p class="eyebrow">HỒ SƠ CÁ NHÂN</p><h1>Hồ sơ</h1><p class="note">Thông tin giới thiệu và portfolio chia sẻ của bạn.</p></div></div>
         <form id="profileForm" class="card">
+          <div class="avatar-editor">
+            <span id="profileAvatarPreview" class="avatar avatar-large" aria-hidden="true">SW</span>
+            <div class="avatar-editor-fields">
+              <strong>Ảnh đại diện</strong>
+              <p class="note">Chọn ảnh PNG, JPG hoặc WebP tối đa 5 MB. Ảnh được cắt vuông, nén nhỏ rồi lưu cùng hồ sơ; hoặc dán link ảnh HTTPS.</p>
+              <div class="row avatar-editor-actions">
+                <label class="button-link secondary" for="profileAvatarFile">Chọn / đổi ảnh</label>
+                <input id="profileAvatarFile" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp">
+                <button id="removeAvatarButton" type="button" class="secondary">Xóa ảnh</button>
+              </div>
+              <label>Link ảnh HTTPS (không bắt buộc)
+                <input id="profileAvatarUrl" type="url" inputmode="url" placeholder="https://.../avatar.jpg" autocomplete="off">
+              </label>
+              <p id="avatarEditorNote" class="note" role="status">Chưa có ảnh thì Spider Web hiện chữ cái đầu của tên.</p>
+            </div>
+          </div>
           <label>Tên hiển thị <input id="profileName"></label>
           <label>Email <input id="profileEmail" disabled></label>
           <p id="profileRoleText" class="note"></p>
@@ -319,7 +411,10 @@
     <section class="card public-profile-head">
       <div>
         <p class="eyebrow">Hồ sơ công khai Spider Web</p>
-        <h1 id="publicProfileName">Đang tải hồ sơ...</h1>
+        <div class="profile-identity">
+          <span id="publicProfileAvatar" class="avatar avatar-large" aria-hidden="true">SW</span>
+          <h1 id="publicProfileName">Đang tải hồ sơ...</h1>
+        </div>
         <div id="publicProfileLinks" class="row"></div>
       </div>
       <svg id="publicSpiderChart" viewBox="0 0 420 420" width="100%" height="420" role="img" aria-label="Mạng nhện kỹ năng công khai"></svg>
@@ -343,7 +438,10 @@
     <button type="button" class="secondary back-button" data-back>← Quay lại</button>
     <section class="card">
       <p class="eyebrow">Portfolio Spider Web</p>
-      <h1 id="portfolioOwnerName">Đang tải portfolio...</h1>
+      <div class="profile-identity">
+        <span id="portfolioOwnerAvatar" class="avatar avatar-large" aria-hidden="true">SW</span>
+        <h1 id="portfolioOwnerName">Đang tải portfolio...</h1>
+      </div>
       <div id="portfolioOwnerLinks" class="row"></div>
     </section>
     <div id="portfolioProjectList"></div>
@@ -367,8 +465,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js?v=20261222"></script>
   <script src="js/skill.js"></script>
-  <script src="js/chart.js"></script>
-  <script src="js/full.js?v=20261222"></script>
-  <script src="js/app.js?v=20261222"></script>
+  <script src="js/chart.js?v=20261222-redesign"></script>
+  <script src="js/full.js?v=20261222-avatar-v7"></script>
+  <script src="js/app.js?v=20261222-avatar-v7"></script>
 </body>
 </html>

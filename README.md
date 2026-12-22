@@ -12,6 +12,10 @@ Không dùng React, Vue, Vite, framework, thư viện giao diện, thư viện b
 - Edge Function `send-invite-email` đã deploy nhưng chưa đặt secrets Resend (`RESEND_API_KEY`, `INVITE_FROM_EMAIL`, `APP_URL`) nên chưa gửi email thật; thông báo trong web hoạt động độc lập.
 - Confirm email đang tắt trong giai đoạn demo/test của nhóm; khi mở cho người dùng thật phải bật lại (xem mục Confirm email bên dưới).
 
+## Giao diện
+
+Giao diện dùng hệ màu Midnight Indigo + Electric Violet + Mint có kỷ luật: sáng là nền oải hương nhạt `#f3f1fb`, thẻ trắng và mực chàm đêm `#1b1836`; tối là bốn lớp chàm đêm từ `#0d0b1e`. Violet `#6d28d9` dành cho hành động chính và sợi mạng nhện, mint cho chấm điểm/Hoàn chỉnh/thành công, indigo cho Công khai/thông tin, amber cho Nháp và trung tính cho Riêng tư. Sidebar điều hướng, dashboard tập trung vào mạng nhện kỹ năng, form đồ án chia thành bốn nhóm và bố cục responsive. Phần redesign chỉ thay đổi HTML trình bày, CSS và các tương tác điều hướng/hiển thị; công thức kỹ năng, schema Supabase và các quy tắc nghiệp vụ được giữ nguyên.
+
 ## Cấu trúc file
 
 - `index.html` — landing, đăng ký/đăng nhập/quên mật khẩu, màn nội bộ, quản trị giảng viên, thông báo, hồ sơ công khai, chi tiết đồ án, portfolio và hộp hỏi bình luận ẩn danh.
@@ -75,7 +79,7 @@ Spider Web dùng hash link để chạy tốt trên hosting tĩnh Vercel:
 - `#/portfolio/<share-code>` — portfolio chia sẻ, khách không cần đăng nhập.
 - `#/dashboard`, `#/projects`, `#/add`, `#/invited`, `#/search`, `#/profile`, `#/notifications` — khu vực sau đăng nhập; `#/admin` chỉ dành cho quản trị viên.
 
-Sau đăng nhập, mục **Tìm hồ sơ** cho phép tìm sinh viên theo tên hiển thị mà không hiện email của người khác.
+Ở khu **Khám phá** trên trang đầu, mục **Tìm hồ sơ** cho phép người đã đăng nhập tìm sinh viên theo tên hiển thị mà không hiện email của người khác; khách bấm vào sẽ được đưa sang đăng nhập. Cạnh đó là ô mở portfolio bằng mã.
 
 ## Luồng chính và file cần hiểu khi mentor hỏi
 
@@ -186,6 +190,14 @@ Nếu chưa deploy Edge Function, luồng mời và thông báo trong web vẫn 
 - Bình luận hiện trên hồ sơ công khai của người nhận với người đã đăng nhập, chỉ gồm chữ **Ẩn danh**, ngày và nội dung.
 - Bảng gốc `anonymous_profile_comments` không cấp quyền đọc/ghi trực tiếp cho `anon`/`authenticated`. RPC chỉ trả bình luận của đúng `target_user_id` đang xem và không trả `writer_id`, email, tên, vai trò hay avatar người viết.
 
+## Ảnh đại diện
+
+- Khi đã đăng nhập, topbar hiện avatar + tên tài khoản thay cho nút **Vào tài khoản**; bấm cả cụm để vào màn **Hồ sơ**. Sidebar cũng hiện cùng avatar và bấm vào mở Hồ sơ.
+- Trong **Hồ sơ**, chọn/đổi ảnh PNG, JPG hoặc WebP tối đa 5 MB, xem trước ngay, xóa ảnh, hoặc dán link ảnh HTTPS rồi bấm **Lưu hồ sơ**.
+- Ảnh file được trình duyệt cắt vuông, thu tối đa 256×256 và nén JPEG thành data URL nhỏ lưu ở `profiles.avatar_url`; không dùng `localStorage` và không cần bucket Storage riêng. Database chỉ nhận link HTTPS hoặc data URL PNG/JPG/WebP tối đa 180.000 ký tự.
+- Chưa có ảnh hoặc ảnh lỗi tải thì giao diện hiện chữ cái đầu của tên. Avatar hiện ở hồ sơ công khai, kết quả Tìm hồ sơ, portfolio và chủ đồ án; bình luận ẩn danh không hiện avatar người viết.
+- Database cũ chỉ cần chạy lại `supabase/schema.sql`: schema thêm `profiles.avatar_url` bằng `ADD COLUMN IF NOT EXISTS`, thêm guard/constraint kiểm tra định dạng và cập nhật RPC hồ sơ công khai/tìm hồ sơ/portfolio/chi tiết đồ án.
+
 ## Portfolio chia sẻ
 
 - Trong màn **Hồ sơ**, sinh viên chọn đồ án Công khai + Hoàn chỉnh muốn giới thiệu rồi bấm **Lưu portfolio**.
@@ -197,7 +209,7 @@ Nếu chưa deploy Edge Function, luồng mời và thông báo trong web vẫn 
 ## Bảo mật dữ liệu
 
 - RLS bật trên mọi bảng; phân biệt khách `anon` và người đã đăng nhập `authenticated`.
-- Hồ sơ gốc chứa email chỉ chủ tài khoản đọc/sửa được. Hồ sơ công khai đi qua RPC chỉ trả tên, link GitHub/LinkedIn/portfolio, mạng nhện và đồ án Công khai + Hoàn chỉnh.
+- Hồ sơ gốc chứa email chỉ chủ tài khoản đọc/sửa được. Hồ sơ công khai đi qua RPC chỉ trả tên, avatar, link GitHub/LinkedIn/portfolio, mạng nhện và đồ án Công khai + Hoàn chỉnh.
 - Đồ án Riêng tư chỉ chủ và người đã chấp nhận lời mời xem được. Đồ án Nháp không hiện công khai.
 - Thành viên/giảng viên không liên quan không vào được đồ án, bảng chấm hay lời mời của người khác.
 - Sinh viên không giả mạo được điểm giảng viên: trigger kiểm tra tài khoản giảng viên đã xác thực và lời mời giảng viên đã chấp nhận.
@@ -224,6 +236,7 @@ Chạy các ca dưới đây sau khi đã điền `js/config.js` và chạy `sup
 15. Chọn đồ án vào portfolio, mở link khi chưa đăng nhập; chuyển đồ án sang Riêng tư/Nháp rồi tải lại link, đồ án phải biến mất.
 16. Thu hồi lời mời thành viên/giảng viên; người bị thu hồi không còn vào được đồ án riêng tư và điểm chấm của họ không còn tính.
 17. Đổi trình duyệt, đăng nhập cùng tài khoản và kiểm tra thấy đúng đồ án/hồ sơ.
+18. Đổi avatar bằng file và bằng link HTTPS, xóa avatar; kiểm tra topbar, sidebar, hồ sơ công khai, Tìm hồ sơ và portfolio cùng cập nhật, còn bình luận ẩn danh không lộ avatar người viết.
 18. Tạo admin đầu tiên bằng SQL Dashboard; tài khoản thường gọi trực tiếp RPC admin phải bị từ chối; admin xem danh sách và duyệt/từ chối được.
 19. Tạo lời mời khi người nhận đã có tài khoản: thông báo xuất hiện; tạo lời mời trước khi người nhận đăng ký rồi đăng ký đúng email: thông báo được tạo sau khi hồ sơ xuất hiện.
 20. Chấm minh chứng và lưu đánh giá tổng thể: chủ đồ án nhận thông báo; người khác không đọc được thông báo của chủ.

@@ -15,6 +15,7 @@ create table if not exists public.profiles (
   github_url text,
   linkedin_url text,
   portfolio_url text,
+  avatar_url text,
   account_type text not null default 'student'
     check (account_type in ('student', 'lecturer')),
   school_name text,
@@ -58,6 +59,7 @@ alter table public.profiles add column if not exists lecturer_code text;
 alter table public.profiles add column if not exists lecturer_verified boolean default false;
 alter table public.profiles add column if not exists is_admin boolean default false;
 alter table public.profiles add column if not exists lecturer_verification_status text default 'not_applicable';
+alter table public.profiles add column if not exists avatar_url text;
 alter table public.projects add column if not exists visibility text default 'private';
 
 update public.profiles set account_type = 'student' where account_type is null;
@@ -102,6 +104,34 @@ begin
   if not exists (select 1 from pg_constraint where conname = 'profiles_lecturer_verification_status_check') then
     alter table public.profiles add constraint profiles_lecturer_verification_status_check
       check (lecturer_verification_status in ('not_applicable', 'pending', 'approved', 'rejected'));
+  end if;
+
+  -- Avatar là link HTTPS ngắn hoặc data URL ảnh nhỏ đã nén ở frontend.
+  -- Nếu database cũ đã có avatar sai định dạng thì không làm schema
+  -- chạy lại bị lỗi; guard_profile vẫn chặn mọi lần ghi mới.
+  if not exists (select 1 from pg_constraint where conname = 'profiles_avatar_url_check')
+    and not exists (
+      select 1 from public.profiles
+      where avatar_url is not null
+        and not (
+          char_length(avatar_url) <= 180000
+          and (
+            avatar_url ~ '^https://[^[:space:]]+$'
+            or avatar_url ~ '^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$'
+          )
+        )
+    ) then
+    alter table public.profiles add constraint profiles_avatar_url_check
+      check (
+        avatar_url is null
+        or (
+          char_length(avatar_url) <= 180000
+          and (
+            avatar_url ~ '^https://[^[:space:]]+$'
+            or avatar_url ~ '^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$'
+          )
+        )
+      );
   end if;
 end $$;
 
@@ -620,6 +650,17 @@ security definer
 set search_path = public
 as $$
 begin
+  new.avatar_url := nullif(btrim(coalesce(new.avatar_url, '')), '');
+  if new.avatar_url is not null and not (
+    char_length(new.avatar_url) <= 180000
+    and (
+      new.avatar_url ~ '^https://[^[:space:]]+$'
+      or new.avatar_url ~ '^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$'
+    )
+  ) then
+    raise exception 'Ảnh đại diện chỉ nhận link HTTPS hoặc ảnh PNG/JPG/WebP nhỏ đã nén.';
+  end if;
+
   if tg_op = 'INSERT' then
     new.account_type := coalesce(new.account_type, 'student');
     if auth.uid() is not null then
@@ -1330,8 +1371,10 @@ end $$;
 -- ============================================================
 -- 6. RPC công khai và RPC sau đăng nhập
 -- ============================================================
-create or replace function public.search_public_profiles(p_search_text text)
-returns table (id uuid, display_name text)
+-- Đổi kiểu trả về để thêm avatar_url nên bỏ hàm cũ trước khi tạo lại.
+drop function if exists public.search_public_profiles(text);
+create function public.search_public_profiles(p_search_text text)
+returns table (id uuid, display_name text, avatar_url text)
 language plpgsql
 stable
 security definer
@@ -1345,7 +1388,7 @@ begin
   end if;
 
   return query
-  select p.id, p.display_name
+  select p.id, p.display_name, p.avatar_url
   from public.profiles p
   join auth.users u on u.id = p.id
   where p.account_type = 'student'
@@ -1401,7 +1444,8 @@ begin
       'display_name', profile_row.display_name,
       'github_url', profile_row.github_url,
       'linkedin_url', profile_row.linkedin_url,
-      'portfolio_url', profile_row.portfolio_url
+      'portfolio_url', profile_row.portfolio_url,
+      'avatar_url', profile_row.avatar_url
     ),
     'skill_scores', score_list,
     'projects', project_list
@@ -1491,7 +1535,8 @@ begin
       'display_name', owner_row.display_name,
       'github_url', owner_row.github_url,
       'linkedin_url', owner_row.linkedin_url,
-      'portfolio_url', owner_row.portfolio_url
+      'portfolio_url', owner_row.portfolio_url,
+      'avatar_url', owner_row.avatar_url
     ),
     'evidence', evidence_list,
     'overall_reviews', review_list,
@@ -2103,7 +2148,8 @@ begin
       'display_name', owner_row.display_name,
       'github_url', owner_row.github_url,
       'linkedin_url', owner_row.linkedin_url,
-      'portfolio_url', owner_row.portfolio_url
+      'portfolio_url', owner_row.portfolio_url,
+      'avatar_url', owner_row.avatar_url
     ),
     'projects', project_list
   );
