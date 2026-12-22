@@ -4,11 +4,19 @@ Spider Web giúp sinh viên quản lý đồ án, gắn minh chứng và xem m�
 
 Không dùng React, Vue, Vite, framework, thư viện giao diện, thư viện biểu đồ hay bước build. Mạng nhện vẽ bằng SVG thuần. Dữ liệu tài khoản, đồ án và đánh giá chỉ lưu trên Supabase; code tự viết không lưu dữ liệu/demo ở trình duyệt. Supabase Auth được phép giữ phiên đăng nhập theo mặc định để reload không bị đăng xuất.
 
+## Trạng thái bản đang chạy (22/12/2026)
+
+- Web: https://project-1-cyan-alpha.vercel.app/ (Vercel, web tĩnh, `vercel.json` tắt build).
+- Supabase project `spider-web` (Singapore), schema đã chạy đủ 10 bảng, `js/config.js` đã điền URL + anon/publishable key.
+- Đã test live: đăng ký/đăng nhập, hồ sơ, thêm đồ án Công khai + Hoàn chỉnh (database chặn chọn dưới 2 kỹ năng), khách chưa đăng nhập đọc đồ án công khai, mời/chấp nhận thành viên và giảng viên, thành viên + giảng viên chấm minh chứng (bảng chấm hiện tên), admin duyệt giảng viên, bình luận ẩn danh, portfolio công khai, thông báo trong web.
+- Edge Function `send-invite-email` đã deploy nhưng chưa đặt secrets Resend (`RESEND_API_KEY`, `INVITE_FROM_EMAIL`, `APP_URL`) nên chưa gửi email thật; thông báo trong web hoạt động độc lập.
+- Confirm email đang tắt trong giai đoạn demo/test của nhóm; khi mở cho người dùng thật phải bật lại (xem mục Confirm email bên dưới).
+
 ## Cấu trúc file
 
 - `index.html` — landing, đăng ký/đăng nhập/quên mật khẩu, màn nội bộ, quản trị giảng viên, thông báo, hồ sơ công khai, chi tiết đồ án, portfolio và hộp hỏi bình luận ẩn danh.
 - `css/style.css` — giao diện sáng/tối, landing, hiệu ứng chuyển màn bằng `@keyframes`, hover nút.
-- `js/config.js` — điền Supabase URL + anon/publishable key. File trong zip để trống.
+- `js/config.js` — điền Supabase URL + anon/publishable key. Bản đang chạy đã điền project `spider-web`.
 - `js/skill.js` — luật mạng nhện và công thức điểm minh chứng có trọng số.
 - `js/chart.js` — vẽ mạng nhện bằng SVG thuần.
 - `js/app.js` — đăng nhập, điều hướng bằng hash, Tổng quan, Đồ án, Thêm/sửa đồ án, Hồ sơ.
