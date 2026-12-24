@@ -57,6 +57,7 @@ function updateTopbar() {
   document.getElementById("topRegisterButton").classList.toggle("hidden", loggedIn);
   document.getElementById("topAppButton").classList.toggle("hidden", !loggedIn);
   document.getElementById("landingAccountButton").classList.toggle("hidden", !loggedIn);
+  document.getElementById("landingCtaSection").classList.toggle("hidden", loggedIn);
   if (loggedIn && currentProfile) {
     const displayName = currentProfile.display_name || currentUser.email;
     document.getElementById("topAccountName").textContent = displayName;
