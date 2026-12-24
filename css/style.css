@@ -972,3 +972,9 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 .project-grid { align-items: stretch; }
 .project-card { display: flex; flex-direction: column; height: 100%; }
 .project-card > p.row:last-child { margin-top: auto; padding-top: 14px; }
+
+/* Nút trong thẻ đồ án giữ cỡ tự nhiên, nằm ngang hàng */
+.project-card > button { align-self: flex-start; }
+.project-card > .project-detail-button { margin-top: auto; }
+.project-card { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.project-card > h3, .project-card > p { flex: 1 1 100%; }
