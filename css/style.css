@@ -1041,3 +1041,17 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 .feature-card-highlight:hover { transform: translateY(-14px); }
 .feature-card-highlight svg { width: 64px; height: 64px; }
 .feature-card-highlight h3 { font-size: 20px; }
+
+/* Điện thoại: thanh dưới có nút Đăng xuất, nhãn không chồng nhau */
+@media (max-width: 780px) {
+  .sidebar { display: flex; align-items: stretch; gap: 2px; }
+  .nav-links { flex: 1; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  .sidebar .nav-links button { min-width: 0; padding: 6px 1px; }
+  .sidebar .nav-links button span:last-child { font-size: 9px; white-space: normal; overflow-wrap: anywhere; }
+  .sidebar-footer { display: block; margin: 0; padding: 0; }
+  .sidebar-footnote { display: none; }
+  .sidebar .logout-button {
+    height: 100%; min-height: 58px; padding: 6px 4px; border: 0; background: none;
+    flex-direction: column; justify-content: center; gap: 2px; font-size: 9px; white-space: normal;
+  }
+}
