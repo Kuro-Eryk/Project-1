@@ -300,7 +300,6 @@ function bindFullEvents() {
     else window.location.hash = "#/";
   }
   document.getElementById("logoButton").onclick = goHome;
-  document.getElementById("topHomeButton").onclick = goHome;
   document.getElementById("sidebarHomeButton").onclick = goHome;
   document.querySelectorAll("[data-home]").forEach(function (button) {
     button.onclick = goHome;
