@@ -1024,3 +1024,20 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
   position: absolute; top: 16px; right: 16px; padding: 4px 10px; border-radius: 999px;
   background: var(--primary-solid); color: var(--on-primary); font-size: 11px; font-weight: 700;
 }
+
+/* Chỉ thẻ mạng nhện nổi nhất, 5 thẻ còn lại về bình thường */
+.feature-card {
+  border: 1px solid var(--line); border-top: 3px solid var(--primary-soft);
+  box-shadow: var(--shadow-sm); background: var(--surface);
+}
+.feature-card svg { width: 42px; height: 42px; padding: 0; background: none; border-radius: 0; }
+.feature-card h3 { font-size: 16px; }
+.feature-card:hover { transform: translateY(-3px); }
+.feature-card-highlight {
+  border: 2px solid var(--primary-solid); transform: translateY(-10px);
+  background: linear-gradient(150deg, var(--primary-soft), var(--surface) 70%);
+  box-shadow: 0 24px 52px color-mix(in srgb, var(--primary-solid) 38%, transparent);
+}
+.feature-card-highlight:hover { transform: translateY(-14px); }
+.feature-card-highlight svg { width: 64px; height: 64px; }
+.feature-card-highlight h3 { font-size: 20px; }
