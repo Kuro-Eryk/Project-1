@@ -960,3 +960,10 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 /* Thông báo mờ dần khi tự ẩn */
 .message { transition: opacity .45s ease, transform .45s ease; }
 .message.message-hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+
+/* Thông báo nổi cố định, ẩn/hiện không đẩy nội dung */
+.message {
+  position: fixed; top: 86px; left: 50%; transform: translateX(-50%);
+  width: min(1180px, calc(100% - 32px)); z-index: 60; margin: 0;
+}
+.message.message-hide { transform: translateX(-50%) translateY(-8px); }
