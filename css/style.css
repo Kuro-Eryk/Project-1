@@ -1011,3 +1011,16 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 }
 .feature-card h3 { font-size: 17px; }
 .feature-card:hover { transform: translateY(-6px); border-color: var(--primary-solid); }
+
+/* Thẻ mạng nhện nổi bật nhất trong 6 thẻ */
+.feature-card-highlight {
+  position: relative; border: 2px solid var(--primary-solid);
+  background: linear-gradient(150deg, var(--primary-soft), var(--surface) 70%);
+  box-shadow: 0 20px 48px color-mix(in srgb, var(--primary-solid) 35%, transparent);
+}
+.feature-card-highlight svg { width: 64px; height: 64px; }
+.feature-card-highlight h3 { font-size: 20px; }
+.feature-badge {
+  position: absolute; top: 16px; right: 16px; padding: 4px 10px; border-radius: 999px;
+  background: var(--primary-solid); color: var(--on-primary); font-size: 11px; font-weight: 700;
+}
