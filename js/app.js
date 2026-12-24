@@ -296,6 +296,13 @@ function buildSkillCheckboxes() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.value = skill;
+    checkbox.onchange = function () {
+      const checked = document.querySelectorAll("#projectSkills input:checked");
+      if (checked.length > 3) {
+        checkbox.checked = false;
+        showProjectMessage("Mỗi đồ án chỉ chọn tối đa 3 kỹ năng. Bỏ chọn một kỹ năng trước đã.");
+      }
+    };
     label.appendChild(checkbox);
     label.appendChild(document.createTextNode(skill));
     box.appendChild(label);
