@@ -83,7 +83,7 @@ Trạng thái không chỉ dựa vào màu: badge luôn có chữ Công khai/Ri�
 ### Layout, sidebar và topbar
 
 - Sidebar là thẻ trắng trên nền sáng trung tính, cùng hệ bề mặt với nội dung; không lồng khối tối trong trang sáng.
-- Topbar gồm logo/Trang đầu, Vào tài khoản (khi đã đăng nhập) và sáng/tối. Logo/topbar và mục Trang đầu đầu sidebar/bottom nav đều về landing mà không đăng xuất; landing hiện nút Vào tài khoản khi còn phiên.
+- Topbar gồm logo/Trang chủ, Vào tài khoản (khi đã đăng nhập) và sáng/tối. Logo/topbar và mục Trang chủ đầu sidebar/bottom nav đều về landing mà không đăng xuất; landing hiện nút Vào tài khoản khi còn phiên.
 - Trạng thái trang hiện tại dùng nền xanh dương nhạt, chữ/vạch primary; vẫn giữ `aria-current="page"`.
 - Tablet dùng icon rail để nhường chiều rộng cho nội dung.
 - Mobile dùng bottom navigation cố định, icon + nhãn ngắn, nội dung có padding dưới để không bị che.
@@ -156,7 +156,7 @@ Nhóm tự kiểm thử: tạo Supabase test project, sao lưu database cũ, ch�
 - (v3, đã được v4 thay thế) Thu hẹp palette trang trí.
 - Mức Đang hình thành vẫn giữ sắc vàng dịu trong badge nhỏ theo quy ước mức kỹ năng; Nháp dùng xám, không tạo mảng vàng lớn.
 - Dashboard không lồng khối xanh đậm trong nền sáng: biểu đồ và kỹ năng cùng bề mặt sáng, cột kỹ năng rộng hơn.
-- Đã đăng nhập vẫn về landing bằng logo, nút Trang đầu ở topbar hoặc logo sidebar.
+- Đã đăng nhập vẫn về landing bằng logo, nút Trang chủ ở topbar hoặc logo sidebar.
 - (v3, đã được v4 thay thế) Tìm hồ sơ rời sidebar tài khoản.
 
 
@@ -164,7 +164,7 @@ Nhóm tự kiểm thử: tạo Supabase test project, sao lưu database cũ, ch�
 
 - Hệ màu: nền sáng trung tính, thẻ trắng và một màu xanh dương chủ đạo `#2563eb`. Bỏ vàng/gold và teal trang trí; bỏ khối tối lồng trong trang sáng ở sidebar, thẻ biểu đồ, hero, hồ sơ công khai, đăng nhập và CTA. Màu khác chỉ còn ở badge trạng thái/mức kỹ năng đã chốt.
 - Tiêu đề dùng Be Vietnam Pro, không serif.
-- Điều hướng: Trang đầu là mục đầu sidebar/bottom nav; logo/topbar về landing và giữ phiên đăng nhập; landing có nút Vào tài khoản khi đã đăng nhập.
+- Điều hướng: Trang chủ là mục đầu sidebar/bottom nav; logo/topbar về landing và giữ phiên đăng nhập; landing có nút Vào tài khoản khi đã đăng nhập.
 - Tìm hồ sơ nằm trong khu Khám phá ở trang đầu, cạnh form mở portfolio bằng mã; không còn trong tab/sidebar tài khoản hay topbar. Khách bấm Tìm hồ sơ vẫn được đưa sang đăng nhập theo luật cũ; người đã đăng nhập mở thẳng trang tìm.
 - Không đổi logic nghiệp vụ, schema, API, auth hay luật điểm.
 

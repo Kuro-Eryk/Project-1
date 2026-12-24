@@ -783,7 +783,7 @@ body:has(#appScreen:not(.hidden)) #topAppButton { display: none; }
 
 /* ============================================================
    Redesign v3 — phản hồi trực quan 2026-12-22
-   Điều hướng Trang đầu/Tìm hồ sơ; màu do token v6 quản lý.
+   Điều hướng Trang chủ/Tìm hồ sơ; màu do token v6 quản lý.
    ============================================================ */
 .eyebrow { color: var(--primary); }
 .badge.draft { background: var(--warning-soft); color: var(--warning); }
@@ -795,7 +795,7 @@ body.dark .badge.draft { background: var(--warning-soft); color: var(--warning);
 .feature-card:hover, .public-profile-head, .suggestion-card { border-color: var(--line); }
 .suggestion-card { border-left-color: var(--primary); }
 
-/* Topbar luôn là điều hướng công khai: Trang đầu / Tìm hồ sơ / Tài khoản. */
+/* Topbar luôn là điều hướng công khai: Trang chủ / Tìm hồ sơ / Tài khoản. */
 body:has(#appScreen:not(.hidden)) .topbar {
   min-height: 64px; padding-top: 8px; padding-bottom: 8px;
   background: color-mix(in srgb, var(--surface) 96%, transparent);
@@ -978,3 +978,5 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 .project-card > .project-detail-button { margin-top: auto; }
 .project-card { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
 .project-card > h3, .project-card > p { flex: 1 1 100%; }
+
+.project-grid > .card + .card { margin-top: 0; }
