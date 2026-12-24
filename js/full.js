@@ -910,7 +910,7 @@ async function makeInviteManager(projectId) {
   const section = makeElement("section", null, "card");
   section.appendChild(makeElement("h2", "Thành viên đồ án"));
   section.appendChild(makeElement("p",
-    "Mời bằng email kiểu GitHub. Người được mời phải đăng nhập đúng email đó và bấm chấp nhận mới vào được đồ án. Spider Web không tự gửi email lời mời.", "note"));
+    "Mời bằng email. Người được mời phải đăng nhập đúng email đó và bấm chấp nhận mới vào được đồ án. Spider Web không tự gửi email lời mời.", "note"));
 
   section.appendChild(makeInviteForm(projectId, "member", "Mời thành viên"));
   const lecturerBox = makeElement("div", null, "invite-box");
