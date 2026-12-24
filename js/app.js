@@ -21,11 +21,13 @@ function showMessage(text, type) {
   const messageType = type || (/^(Đã|Đăng ký xong)/.test(text) ? "success"
     : /(không|thất bại|thiếu|hãy|chưa|cần|vui lòng)/i.test(text) ? "error" : "info");
   box.textContent = text;
+  box.classList.remove("hidden", "message-hide");
   box.className = "message message-" + messageType;
   box.setAttribute("role", messageType === "error" ? "alert" : "status");
   clearTimeout(showMessage.timer);
   showMessage.timer = setTimeout(function () {
-    box.classList.add("hidden");
+    box.classList.add("message-hide");
+    setTimeout(function () { box.classList.add("hidden"); }, 450);
   }, messageType === "error" ? 8000 : 4000);
 }
 

@@ -956,3 +956,7 @@ body, h1, h2, h3, .page-heading h1, .hero h1, .logo-button, .sidebar-brand {
 .project-card > p.row { gap: 10px; }
 .project-card button { margin: 10px 10px 0 0; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Thông báo mờ dần khi tự ẩn */
+.message { transition: opacity .45s ease, transform .45s ease; }
+.message.message-hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
