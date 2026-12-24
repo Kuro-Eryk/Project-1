@@ -185,9 +185,10 @@
         </select>
       </label>
       <div id="lecturerRegisterFields" class="hidden">
-        <label>Trường / khoa
-          <input id="schoolInput" type="text" placeholder="Ví dụ: Khoa Công nghệ thông tin">
+        <label>Trường và khoa đang giảng dạy
+          <input id="schoolInput" type="text" placeholder="Ví dụ: ĐH Công nghiệp TP.HCM — Khoa Công nghệ thông tin">
         </label>
+        <p class="note">Giúp quản trị viên xác thực bạn là giảng viên của trường/khoa nào.</p>
         <label>Mã giảng viên (nếu có)
           <input id="lecturerCodeInput" type="text" placeholder="Mã giảng viên">
         </label>
@@ -241,7 +242,7 @@
         <button type="button" data-page="profilePage"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.9-4 3.8-6 7.5-6s6.6 2 7.5 6"/></svg></span><span>Hồ sơ</span></button>
       </div>
       <div class="sidebar-footer">
-        <p class="sidebar-footnote">Theo dõi năng lực bằng minh chứng thực tế.</p>
+        <p class="sidebar-footnote">Năng lực qua minh chứng thật.</p>
         <button id="logoutButton" type="button" class="secondary logout-button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg></span><span>Đăng xuất</span></button>
       </div>
     </nav>
@@ -377,7 +378,7 @@
           <label>Email <input id="profileEmail" disabled></label>
           <p id="profileRoleText" class="note"></p>
           <div id="lecturerProfileFields" class="hidden">
-            <label>Trường / khoa <input id="profileSchool"></label>
+            <label>Trường và khoa <input id="profileSchool" placeholder="Ví dụ: ĐH Công nghiệp TP.HCM — Khoa CNTT"></label>
             <label>Mã giảng viên <input id="profileLecturerCode"></label>
           </div>
           <div data-student-only>

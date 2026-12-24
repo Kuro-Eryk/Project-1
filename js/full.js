@@ -320,7 +320,8 @@ function bindFullEvents() {
   document.getElementById("portfolioCodeForm").onsubmit = function (event) {
     event.preventDefault();
     const code = document.getElementById("portfolioCodeInput").value.trim();
-    if (code) window.location.hash = "#/portfolio/" + encodeURIComponent(code);
+    if (!code) return showMessage("Hãy nhập mã portfolio trước đã.", "error");
+    window.location.hash = "#/portfolio/" + encodeURIComponent(code);
   };
   document.querySelectorAll("[data-back]").forEach(function (button) {
     button.onclick = function () {
