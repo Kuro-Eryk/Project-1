@@ -23,6 +23,10 @@ function showMessage(text, type) {
   box.textContent = text;
   box.className = "message message-" + messageType;
   box.setAttribute("role", messageType === "error" ? "alert" : "status");
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(function () {
+    box.classList.add("hidden");
+  }, messageType === "error" ? 8000 : 4000);
 }
 
 function showProjectMessage(text) {
