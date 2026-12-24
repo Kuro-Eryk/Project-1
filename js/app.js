@@ -64,6 +64,9 @@ function updateTopbar() {
   document.getElementById("topAppButton").classList.toggle("hidden", !loggedIn);
   document.getElementById("landingAccountButton").classList.toggle("hidden", !loggedIn);
   document.getElementById("landingCtaSection").classList.toggle("hidden", loggedIn);
+  document.querySelectorAll(".landing-guest-button").forEach(function (button) {
+    button.classList.toggle("hidden", loggedIn);
+  });
   if (loggedIn && currentProfile) {
     const displayName = currentProfile.display_name || currentUser.email;
     document.getElementById("topAccountName").textContent = displayName;
